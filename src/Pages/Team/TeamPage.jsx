@@ -1,5 +1,6 @@
+
 import React from 'react'
-import { executiveMembers, advisoryBoard,ex_executiveMembers_2021,ex_executiveMembers_2022,ex_executiveMembers_2023,ex_executiveMembers_2024, ex_executiveMembers_2025 } from './MembersList'
+import { executiveMembers, advisoryBoard,ex_executiveMembers_2021,ex_executiveMembers_2022,ex_executiveMembers_2023,ex_executiveMembers_2024, ex_executiveMembers_2025, ex_executiveMembers_2026 } from './MembersList'
 import './TeamPage.styles.css'
 import Card from './Card'
 import {
@@ -10,26 +11,27 @@ import {
    AccordionItemPanel,
  } from "react-accessible-accordion";
  import "./accordionStyles.css"
+
 const TeamPage = () => {
    return (
       <div id='team-page' >
             <div className="container">
 
             <h2 className="title center-align bold" style={{ color: "#BF2200" }} >Advisory Board</h2>
-            <div className="row  " id="web-team-list">
+            <div className="team-members-grid" id="web-team-list">
                {advisoryBoard.map(({ id, ...otherProps }) => (
-                  <Card key={id+50} spacingId={id} {...otherProps} />
+                  <Card key={id+50} {...otherProps} />
                ))}
             </div>
 
             <h2 className="title center-align bold" style={{ color: "#BF2200" }} >Nodal Officer</h2>
             <div className="row valign-wrapper" style={{flexWrap:"wrap"}}>
                <div className="col s12 m12 l5 text-center">
-                  <img className="officer-img" src={require("../../Assets/team/srinivas.jpg")} alt="member" />
+                  <img className="officer-img" src={require("../../Assets/team/Dr.Murali.jpeg")} alt="member" />
                </div>
                <div className="col m12 l7 black-text officer-content">
-                  <h3>Prof. Dr. Sreenivas P</h3>
-                  <h4 className="text-center">Dept of Mechanical Engineering</h4>
+                  <h3>Associate Prof. Dr. Murali Mohanan</h3>
+                  <h4 className="text-center">Dept of Computer Science and Engineering</h4>
                </div>
             </div>
             <div className="black-text message text-center">
@@ -44,10 +46,10 @@ const TeamPage = () => {
             </div>
 
             <h2 className="title center-align bold" style={{ color: "#BF2200" }}  >Executive Committee</h2>
-            <div className="row" id="executive-members-list">
+            <div className="team-members-grid">
 
                {executiveMembers.map(({ id, ...otherProps }) => (
-                  <Card key={id} spacingId={id} {...otherProps} />
+                  <Card key={id}  {...otherProps} />
                ))}
 
             </div>
@@ -61,14 +63,30 @@ const TeamPage = () => {
                <AccordionItem>
                 <AccordionItemHeading>
                     <AccordionItemButton>
+                        2025-26
+                    </AccordionItemButton>
+                </AccordionItemHeading>
+                <AccordionItemPanel>
+                <div className="team-members-grid">
+         {ex_executiveMembers_2026.map(({ id, ...otherProps }) => (
+            <Card key={id} {...otherProps} />
+         ))}
+
+      </div>
+      <br />
+                </AccordionItemPanel>
+            </AccordionItem>
+               <AccordionItem>
+                <AccordionItemHeading>
+                    <AccordionItemButton>
                         2024-25
                     </AccordionItemButton>
                 </AccordionItemHeading>
                 <AccordionItemPanel>
-                <div className="row" id="executive-members-list">
+                <div className="team-members-grid" >
          
          {ex_executiveMembers_2025.map(({ id, ...otherProps }) => (
-            <Card key={id} spacingId={id} {...otherProps} />
+            <Card key={id}{...otherProps} />
          ))}
 
       </div>
@@ -82,10 +100,10 @@ const TeamPage = () => {
                     </AccordionItemButton>
                 </AccordionItemHeading>
                 <AccordionItemPanel>
-                <div className="row" id="executive-members-list">
+                <div className="team-members-grid" >
          
          {ex_executiveMembers_2024.map(({ id, ...otherProps }) => (
-            <Card key={id} spacingId={id} {...otherProps} />
+            <Card key={id}  {...otherProps} />
          ))}
 
       </div>
@@ -99,10 +117,10 @@ const TeamPage = () => {
                     </AccordionItemButton>
                 </AccordionItemHeading>
                 <AccordionItemPanel>
-                <div className="row" id="executive-members-list">
+                <div className="team-members-grid" >
          
          {ex_executiveMembers_2023.map(({ id, ...otherProps }) => (
-            <Card key={id} spacingId={id} {...otherProps} />
+            <Card key={id}  {...otherProps} />
          ))}
       
       </div>
@@ -116,10 +134,10 @@ const TeamPage = () => {
                     </AccordionItemButton>
                 </AccordionItemHeading>
                 <AccordionItemPanel>
-                <div className="row" id="executive-members-list">
+                <div className="team-members-grid" >
          
          {ex_executiveMembers_2022.map(({ id, ...otherProps }) => (
-            <Card key={id} spacingId={id} {...otherProps} />
+            <Card key={id}  {...otherProps} />
          ))}   
 
       </div>
@@ -133,10 +151,10 @@ const TeamPage = () => {
                     </AccordionItemButton>
                 </AccordionItemHeading>
                 <AccordionItemPanel>
-                <div className="row" id="executive-members-list">
+                <div className="team-members-grid" >
          
          {ex_executiveMembers_2021.map(({ id, ...otherProps }) => (
-            <Card key={id} spacingId={id} {...otherProps} />
+            <Card key={id} {...otherProps} />
          ))}
 
       </div>
@@ -178,7 +196,7 @@ const TeamPage = () => {
                <h5>Karthik Suresh, Adil Rafeek</h5>
             </div>
             <div className="core-team">
-               <h3>Marketing</h3 >
+               <h3>Marketing</h3>
                <h5>Niranjana, Denil Geo Daise, Neetha Jayan, Razeen Muhammed, Nandakrishnan R</h5>
             </div> */}
          </div >
