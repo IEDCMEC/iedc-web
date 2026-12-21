@@ -17,6 +17,7 @@ const Navbar = () => {
 
     const links = [
         { id: 1, Name: "Home", to: "/#home" },
+        { id: 7, Name: "Events", to: "/#events" },
         { id: 2, Name: "Contact", to: "/#contact" },
         // { id: 4, Name: 'Case Study', to: '/case-study' },
         { id: 3, Name: "Team", to: "/team" },
