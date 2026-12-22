@@ -682,6 +682,57 @@
     padding: 0.72rem 1.35rem;
 }
 
+/* ------------------------------ Empty states ------------------------------ */
+
+.events-empty {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.75rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff 0%, #fff6f2 100%);
+    border: 1px dashed rgba(191, 34, 0, 0.25);
+    border-radius: 22px;
+    animation: eventsFadeUp 0.55s ease both;
+}
+
+.events-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 1rem;
+    color: #bf2200;
+    background: rgba(191, 34, 0, 0.08);
+    border-radius: 50%;
+}
+
+.events-empty-icon .material-icons {
+    font-size: 1.85rem;
+}
+
+.events-empty-title {
+    margin: 0 0 0.5rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #122b42;
+}
+
+.events-empty-text {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: center;
+    color: #6c5a54;
+}
+
 /* ------------------------------ Event modal ------------------------------ */
 
 .event-modal-overlay {

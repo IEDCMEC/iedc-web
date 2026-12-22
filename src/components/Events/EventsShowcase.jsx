@@ -5,6 +5,16 @@ import { pastEventFilters, pastEvents, upcomingEvents } from "./eventsData";
 
 const PAST_EVENTS_PREVIEW_COUNT = 3;
 
+const EmptyEventsState = ({ icon, title, message }) => (
+    <div className="events-empty" role="status">
+        <span className="events-empty-icon" aria-hidden="true">
+            <i className="material-icons">{icon}</i>
+        </span>
+        <h5 className="events-empty-title">{title}</h5>
+        <p className="events-empty-text">{message}</p>
+    </div>
+);
+
 const EventModal = ({ event, onClose }) => (
     <div className="event-modal-overlay" onClick={onClose}>
         <div
@@ -170,7 +180,7 @@ const EventsShowcase = () => {
     return (
         <section className="events-showcase" id="events" aria-labelledby="events-heading">
             <header className="events-header">
-                <span className="events-eyebrow">IEDC MEC · Events</span>
+                 
                 <h3 className="events-heading" id="events-heading">
                     Events
                 </h3>
@@ -187,6 +197,13 @@ const EventsShowcase = () => {
                 </span>
             </div>
 
+            {upcomingEvents.length === 0 ? (
+                <EmptyEventsState
+                    icon="campaign"
+                    title="More events are coming soon"
+                    message="We're planning something exciting. Stay tuned — new workshops, talks and opportunities will be announced here shortly."
+                />
+            ) : (
             <div className="upcoming-grid">
                 {upcomingEvents.map((event, index) => (
                     <article
@@ -264,103 +281,116 @@ const EventsShowcase = () => {
                     </article>
                 ))}
             </div>
+            )}
 
-            <div className="events-subhead events-subhead--past" id="past-events">
-                <h4>Past Events</h4>
-                <span className="events-count">
-                    {String(pastEvents.length).padStart(2, "0")} moments
-                </span>
-            </div>
+            {pastEvents.length > 0 ? (
+                <>
+                    <div className="events-subhead events-subhead--past" id="past-events">
+                        <h4>Past Events</h4>
+                        <span className="events-count">
+                            {String(pastEvents.length).padStart(2, "0")} moments
+                        </span>
+                    </div>
 
-            <div className="past-events-toolbar">
-                <p className="past-events-note">
-                    A look back at the talks, workshops and community moments that
-                    continue to shape IEDC MEC.
-                </p>
-                <div
-                    className="event-filters"
-                    role="group"
-                    aria-label="Filter past events"
-                >
-                    {pastEventFilters.map((filter) => (
-                        <button
-                            key={filter}
-                            type="button"
-                            className={`event-filter ${
-                                activeFilter === filter ? "is-active" : ""
-                            }`}
-                            aria-pressed={activeFilter === filter}
-                            onClick={() => {
-                                setActiveFilter(filter);
-                                setShowAllPast(false);
-                            }}
+                    <div className="past-events-toolbar">
+                        <p className="past-events-note">
+                            A look back at the talks, workshops and community moments that
+                            continue to shape IEDC MEC.
+                        </p>
+                        <div
+                            className="event-filters"
+                            role="group"
+                            aria-label="Filter past events"
                         >
-                            {filter}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <div className="past-events-grid">
-                {displayedPastEvents.map((event, index) => (
-                    <article
-                        key={`${activeFilter}-${event.id}`}
-                        className="past-event-card"
-                        style={{ animationDelay: `${index * 70}ms` }}
-                        onClick={() => setSelectedEvent(event)}
-                    >
-                        <div className="past-event-media">
-                            <img
-                                src={event.image}
-                                alt={event.imageAlt || event.title}
-                                loading="lazy"
-                            />
+                            {pastEventFilters.map((filter) => (
+                                <button
+                                    key={filter}
+                                    type="button"
+                                    className={`event-filter ${
+                                        activeFilter === filter ? "is-active" : ""
+                                    }`}
+                                    aria-pressed={activeFilter === filter}
+                                    onClick={() => {
+                                        setActiveFilter(filter);
+                                        setShowAllPast(false);
+                                    }}
+                                >
+                                    {filter}
+                                </button>
+                            ))}
                         </div>
+                    </div>
 
-                        <div className="past-event-body">
-                            <div className="past-event-meta">
-                                <span className="past-event-tag">{event.category}</span>
-                                <span className="past-event-date">
-                                    <i className="material-icons" aria-hidden="true">
-                                        calendar_today
-                                    </i>
-                                    {event.shortDate}
-                                </span>
-                            </div>
-                            <h5>{event.title}</h5>
-                            <p>{event.summary}</p>
+                    {displayedPastEvents.length === 0 ? (
+                        <EmptyEventsState
+                            icon="history_edu"
+                            title={`No ${activeFilter.toLowerCase()} events to show yet`}
+                            message="There's nothing here right now, but we're busy curating more memorable moments. Check back soon to relive them with us."
+                        />
+                    ) : (
+                        <div className="past-events-grid">
+                            {displayedPastEvents.map((event, index) => (
+                                <article
+                                    key={`${activeFilter}-${event.id}`}
+                                    className="past-event-card"
+                                    style={{ animationDelay: `${index * 70}ms` }}
+                                    onClick={() => setSelectedEvent(event)}
+                                >
+                                    <div className="past-event-media">
+                                        <img
+                                            src={event.image}
+                                            alt={event.imageAlt || event.title}
+                                            loading="lazy"
+                                        />
+                                    </div>
+
+                                    <div className="past-event-body">
+                                        <div className="past-event-meta">
+                                            <span className="past-event-tag">{event.category}</span>
+                                            <span className="past-event-date">
+                                                <i className="material-icons" aria-hidden="true">
+                                                    calendar_today
+                                                </i>
+                                                {event.shortDate}
+                                            </span>
+                                        </div>
+                                        <h5>{event.title}</h5>
+                                        <p>{event.summary}</p>
+                                        <button
+                                            type="button"
+                                            className="past-event-link"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setSelectedEvent(event);
+                                            }}
+                                            aria-label={`View details for ${event.title}`}
+                                        >
+                                            View details
+                                            <i className="material-icons" aria-hidden="true">
+                                                north_east
+                                            </i>
+                                        </button>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                    {hasMorePastEvents && !showAllPast ? (
+                        <div className="past-events-more">
                             <button
                                 type="button"
-                                className="past-event-link"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedEvent(event);
-                                }}
-                                aria-label={`View details for ${event.title}`}
+                                className="event-btn event-btn--ghost"
+                                onClick={() => setShowAllPast(true)}
                             >
-                                View details
+                                Explore all {visiblePastEvents.length} events
                                 <i className="material-icons" aria-hidden="true">
-                                    north_east
+                                    expand_more
                                 </i>
                             </button>
                         </div>
-                    </article>
-                ))}
-            </div>
-
-            {hasMorePastEvents && !showAllPast ? (
-                <div className="past-events-more">
-                    <button
-                        type="button"
-                        className="event-btn event-btn--ghost"
-                        onClick={() => setShowAllPast(true)}
-                    >
-                        Explore all {visiblePastEvents.length} events
-                        <i className="material-icons" aria-hidden="true">
-                            expand_more
-                        </i>
-                    </button>
-                </div>
+                    ) : null}
+                </>
             ) : null}
 
             {selectedEvent
