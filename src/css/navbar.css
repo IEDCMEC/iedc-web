@@ -63,3 +63,10 @@
 .navbar .nav_img {
     background-color: #ffffff;
 }
+
+@media screen and (min-width: 993px) and (max-width: 1180px) {
+    .navbar nav ul a {
+        padding: 0 9px;
+        font-size: 14px;
+    }
+}
