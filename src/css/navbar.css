@@ -16,11 +16,13 @@
         margin-top: 10px;
     }
 }
+
 @media screen and (max-width: 992px) {
     #red_blog {
         display: none;
     }
 }
+
 @media screen and (max-width: 992px) {
     #mob_blog {
         position: fixed !important;
@@ -74,6 +76,8 @@
 }
 
 #mobile-nav {
+    width: 238px;
+    border-radius: 0 24px 24px 0;
     background: linear-gradient(180deg, rgba(0, 4, 126, 0.2) 0%, rgba(170, 6, 145, 0.2) 100%);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -101,7 +105,7 @@
     box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
 }
 
-#mobile-nav li > a {
+#mobile-nav li>a {
     font-family: "Roboto Mono", monospace;
     font-weight: 500;
     font-style: normal;
@@ -112,6 +116,11 @@
     display: flex;
     align-items: center;
     height: 48px;
+}
+
+#mobile-nav li>a img {
+    filter: brightness(0) invert(1);
+    margin-left: 6px;
 }
 
 #mobile-nav .sidenav-close-item {

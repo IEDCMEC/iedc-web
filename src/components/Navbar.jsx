@@ -34,7 +34,7 @@ const Navbar = () => {
         { id: 3, Name: "Team", to: "/team" },
         { id: 4, Name: "Catalyst", to: "/catalyst" },
         { id: 5, Name: "Pre-Incubation", to: "/preIncubation" },
-        { id: 6, Name: "Leaderboard", to:"/leaderboard"}
+        { id: 6, Name: "Leaderboard", to: "/leaderboard" }
     ];
 
     const handleSideNavClick = () => {
@@ -90,11 +90,11 @@ const Navbar = () => {
                                     className="black-text "
                                     target="_blank"
                                 >
-                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{width:"16px", height:"16px"}}/>
+                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "16px", height: "16px" }} />
                                 </a>
                             </li>
                             <li key="blog" >
-                            <a id="red_blog"
+                                <a id="red_blog"
                                     href="https://blog.iedcmec.in/"
                                     target="_blank" rel="noopener noreferrer"
                                 >
@@ -106,7 +106,7 @@ const Navbar = () => {
                 </nav>
             </div>
 
-            <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "25vh" }}>
+            <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "140px" }}>
                 <li className="sidenav-close-item">
                     <button
                         type="button"
@@ -131,25 +131,25 @@ const Navbar = () => {
                     </li>
                 ))}
                 <li>
-                                <a
-                                    href="https://collab.iedcmec.in/"
-                                    className="white-text"
-                                    target="_blank"
-                                    style={{ textAlign: "left" }}
-                                >
-                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{width:"15px", height:"15px"}}/>
-                                </a>
-                            </li>
-                </ul>
-                    <a  key="blog" id="mob_blog"
-                        href="https://blog.iedcmec.in/"
-                        style={{ textAlign: "center" }}
-                        target="_blank" rel="noopener noreferrer"
+                    <a
+                        href="https://collab.iedcmec.in/"
+                        className="white-text"
+                        target="_blank"
+                        style={{ textAlign: "left" }}
                     >
-                        Blog
+                        IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "15px", height: "15px" }} />
                     </a>
-                
-            
+                </li>
+            </ul>
+            <a key="blog" id="mob_blog"
+                href="https://blog.iedcmec.in/"
+                style={{ textAlign: "center" }}
+                target="_blank" rel="noopener noreferrer"
+            >
+                Blog
+            </a>
+
+
         </div>
     );
 };
