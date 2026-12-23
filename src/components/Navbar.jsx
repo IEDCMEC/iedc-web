@@ -4,16 +4,51 @@ import { useLocation } from "react-router-dom";
 import { HashLink as HLink } from "react-router-hash-link";
 import "../css/navbar.css"
 import linkpic from "../Assets/link_icon.svg";
+const SECTION_IDS = ["home", "events", "contact"];
+
 const Navbar = () => {
     const sidenavRef = useRef();
     const [sidenavInstance, setSidenavInstance] = useState(null);
+    const [activeSection, setActiveSection] = useState("home");
     const location = useLocation();
+
+    useEffect(() => {
+        if (location.pathname !== "/") {
+            return undefined;
+        }
+
+        const updateActiveSection = () => {
+            if (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 20
+            ) {
+                setActiveSection("contact");
+                return;
+            }
+
+            const triggerLine = window.innerHeight * 0.35;
+            let current = "home";
+
+            SECTION_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= triggerLine) {
+                    current = id;
+                }
+            });
+
+            setActiveSection(current);
+        };
+
+        updateActiveSection();
+        window.addEventListener("scroll", updateActiveSection, { passive: true });
+        return () => window.removeEventListener("scroll", updateActiveSection);
+    }, [location.pathname]);
 
     const isLinkActive = (to) => {
         const [path, hash] = to.split("#");
         if (hash) {
             if (location.pathname !== path) return false;
-            return location.hash ? location.hash === `#${hash}` : hash === "home";
+            return activeSection === hash;
         }
         return location.pathname === to;
     };
