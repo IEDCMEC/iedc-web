@@ -42,8 +42,8 @@
     content: "";
     pointer-events: none;
     background:
-        radial-gradient(60% 52% at 50% 52%, rgba(3, 0, 8, 0.5) 0%, transparent 100%),
-        linear-gradient(180deg, rgba(2, 0, 6, 0.42) 0%, transparent 24%, transparent 70%, rgba(2, 0, 6, 0.55) 100%);
+        radial-gradient(68% 60% at 50% 52%, rgba(2, 0, 6, 0.72) 0%, rgba(2, 0, 6, 0.36) 100%),
+        linear-gradient(180deg, rgba(2, 0, 6, 0.72) 0%, rgba(2, 0, 6, 0.44) 24%, rgba(2, 0, 6, 0.44) 70%, rgba(2, 0, 6, 0.82) 100%);
 }
 
 .pe-section-inner,
@@ -88,19 +88,58 @@
     overflow: hidden;
     color: #ffffff;
     text-align: left;
-    border: 1.15px solid rgba(255, 255, 255, 0.38);
-    background:
-        radial-gradient(110% 70% at 86% 102%, rgba(104, 44, 178, 0.24) 0%, transparent 62%),
-        radial-gradient(90% 58% at 4% 104%, rgba(62, 56, 170, 0.16) 0%, transparent 68%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 10, 20, 0.66) 48%, rgba(24, 15, 35, 0.58) 100%);
+    border: none;
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(10, 6, 16, 0.14) 44%,
+        rgba(6, 4, 12, 0.22) 100%
+    );
+    isolation: isolate;
     box-shadow:
-        0 32px 70px -24px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(120, 150, 255, 0.16);
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        9.48px 10.21px 7.29px 0px #00000040,
+        inset 0 0 12px rgba(212, 220, 234, 0.08);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.pe-card::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+        radial-gradient(56% 42% at 6% 4%, rgba(226, 232, 242, 0.09) 0%, transparent 65%),
+        radial-gradient(50% 38% at 94% 96%, rgba(196, 204, 220, 0.06) 0%, transparent 68%);
+}
+
+.pe-card::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.15px;
+    content: "";
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+        radial-gradient(66% 54% at 0% 0%, rgba(226, 232, 242, 0.46) 0%, rgba(196, 204, 218, 0.16) 42%, transparent 80%),
+        radial-gradient(66% 54% at 100% 100%, rgba(220, 226, 238, 0.42) 0%, rgba(190, 198, 214, 0.14) 42%, transparent 80%),
+        linear-gradient(
+            135deg,
+            rgba(214, 220, 232, 0.48) 0%,
+            rgba(184, 192, 206, 0.26) 25%,
+            rgba(150, 158, 174, 0.12) 50%,
+            rgba(182, 190, 204, 0.24) 75%,
+            rgba(210, 216, 228, 0.44) 100%
+        );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
 .pe-card--side {
@@ -108,38 +147,29 @@
     min-height: 426px;
     margin-top: 77px;
     padding: 20px 26px 28px;
-    border-radius: 24px;
+    border-radius: 28px;
     cursor: pointer;
 }
 
 .pe-card--side:hover {
-    border-color: rgba(255, 255, 255, 0.3);
     transform: translateY(-4px);
     box-shadow:
-        0 38px 80px -24px rgba(0, 0, 0, 0.9),
-        0 0 36px -12px rgba(120, 54, 204, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(120, 150, 255, 0.16);
+        0 34px 72px -24px rgba(0, 0, 0, 0.88),
+        0 0 36px -14px rgba(120, 54, 204, 0.28);
+}
+
+.pe-card--side:hover::after,
+.pe-card--active:hover::after,
+.pe-card--grid:hover::after {
+    filter: brightness(1.25);
 }
 
 .pe-card--active {
     width: 456px;
     min-height: 588px;
     padding: 20px 32px 32px;
-    border-color: rgba(255, 255, 255, 0.2);
-    border-radius: 30px;
-    box-shadow:
-        0 44px 90px -28px rgba(0, 0, 0, 0.9),
-        0 0 54px -18px rgba(118, 52, 200, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(120, 150, 255, 0.16);
+    border-radius: 36px;
     animation: peCardIn 0.55s cubic-bezier(0.22, 0.7, 0.25, 1) both;
-}
-
-.pe-card--active:hover {
-    border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* ------------------------------ Media ------------------------------ */
@@ -294,7 +324,7 @@
     font-family: "Poppins", sans-serif;
     font-weight: 500;
     line-height: 1;
-    color: #f1f0f5;
+    color: #ffffff;
     white-space: nowrap;
     background: transparent;
     border: 1.15px solid #ffffff;
@@ -311,6 +341,10 @@
 .pe-arrow {
     flex: 0 0 auto;
     transition: transform 0.25s ease;
+}
+
+.pe-explore:focus {
+    background-color: transparent;
 }
 
 .pe-explore:hover {
@@ -354,7 +388,7 @@
     margin-top: auto;
     padding: 0 13px;
     font-size: 12px;
-    color: rgba(244, 244, 248, 0.88);
+    color: #ffffff;
     border: 1.15px solid #ffffff;
     border-radius: 9px;
 }
@@ -388,11 +422,15 @@
     transition: width 0.3s ease;
 }
 
+.pe-dot:focus {
+    background: transparent;
+}
+
 .pe-dot::before {
     width: 4px;
     height: 4px;
     content: "";
-    background: rgba(255, 255, 255, 0.72);
+    background: #ffffff;
     border-radius: 999px;
     transition: width 0.3s ease, background-color 0.3s ease;
 }
@@ -480,7 +518,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     transform: rotate(180deg) scale(1.12);
-    opacity: 0.96;
+    opacity: 0.55;
 }
 
 .pe-page::after {
@@ -490,8 +528,8 @@
     content: "";
     pointer-events: none;
     background:
-        radial-gradient(110% 52% at 50% 100%, rgba(35, 83, 237, 0.8) 0%, transparent 82%),
-        linear-gradient(180deg, rgba(1, 2, 16, 0.97) 0%, rgba(1, 2, 16, 0.88) 28%, rgba(1, 2, 16, 0.35) 54%, rgba(10, 26, 120, 0) 72%, rgba(30, 68, 182, 0.28) 100%);
+        radial-gradient(110% 52% at 50% 100%, rgba(28, 52, 152, 0.42) 0%, transparent 82%),
+        linear-gradient(180deg, rgba(1, 2, 14, 0.98) 0%, rgba(1, 2, 14, 0.94) 30%, rgba(1, 2, 14, 0.72) 58%, rgba(6, 16, 78, 0.46) 78%, rgba(12, 26, 92, 0.62) 100%);
 }
 
 .pe-page-inner {
@@ -514,28 +552,15 @@
     width: 100%;
     min-height: 424px;
     padding: 18px 28px 30px;
-    border-color: rgba(255, 255, 255, 0.38);
-    border-radius: 24px;
-    background:
-        radial-gradient(110% 80% at 80% 110%, rgba(34, 46, 122, 0.26) 0%, transparent 64%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(9, 10, 21, 0.64) 50%, rgba(12, 14, 32, 0.58) 100%);
-    box-shadow:
-        0 26px 56px -26px rgba(0, 0, 30, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(120, 150, 255, 0.16);
+    border-radius: 28px;
     animation: peCardIn 0.52s cubic-bezier(0.22, 0.7, 0.25, 1) both;
 }
 
 .pe-card--grid:hover {
-    border-color: rgba(255, 255, 255, 0.26);
     transform: translateY(-4px);
     box-shadow:
         0 34px 68px -24px rgba(0, 0, 34, 0.85),
-        0 0 30px -10px rgba(70, 96, 230, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(120, 150, 255, 0.16);
+        0 0 30px -10px rgba(70, 96, 230, 0.35);
 }
 
 /* ------------------------------ Event modal ------------------------------ */
@@ -548,7 +573,7 @@
     align-items: center;
     justify-content: center;
     padding: 14px;
-    background: rgba(2, 1, 12, 0.78);
+    background: rgba(2, 1, 12, 0.84);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     animation: peFade 0.24s ease both;
@@ -566,7 +591,7 @@
     text-align: left;
     background-color: #010210;
     background-image:
-        linear-gradient(180deg, rgba(0, 0, 15, 0.76) 0%, rgba(6, 8, 75, 0.68) 57%, rgba(38, 77, 208, 0.62) 100%),
+        linear-gradient(180deg, rgba(0, 0, 12, 0.90) 0%, rgba(5, 7, 58, 0.86) 57%, rgba(26, 54, 156, 0.82) 100%),
         url("/Bg2.png");
     background-position: center;
     background-repeat: no-repeat;
