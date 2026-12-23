@@ -1,20 +1,357 @@
-.contentAlign{
-    width: 50vw;
-    margin-left:25vw;
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Urbanist:wght@400;600;700&display=swap");
+
+/* Startup Culture + We Are There For You */
+.sc-flow {
+    --sc-indigo-950: #070322;
+    --sc-indigo-900: #10097a;
+    --sc-indigo-800: #17096b;
+    --sc-indigo-700: #2a0d86;
+    --sc-indigo-600: #1b12a0;
+    --sc-indigo-deep: #07043a;
+    --sc-black: #000000;
+    --sc-card-solid: #05010f;
+    --sc-purple: #a3128f;
+    --sc-purple-deep: #8d127d;
+    --sc-purple-glow: rgba(128, 20, 170, 0.2);
+    --sc-card-border: rgba(160, 140, 255, 0.28);
+    --sc-card-bg: rgba(30, 10, 100, 0.35);
+    --sc-timeline-card-border: rgba(150, 90, 220, 0.3);
+
+    position: relative;
+    margin-top: -10px;
+    color: #ffffff;
+    background:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(0, 0, 0, 0.14) 47%,
+            rgba(0, 0, 0, 0.44) 54%,
+            rgba(0, 0, 0, 0.82) 60%,
+            var(--sc-black) 65%,
+            var(--sc-black) 100%
+        ),
+        repeating-radial-gradient(
+            ellipse 105% 68% at 50% 108%,
+            transparent 0 96px,
+            rgba(88, 74, 255, 0.28) 152px,
+            transparent 224px
+        ),
+        repeating-radial-gradient(
+            ellipse 86% 52% at 50% 112%,
+            transparent 0 64px,
+            rgba(168, 62, 236, 0.2) 112px,
+            transparent 176px
+        ),
+        radial-gradient(
+            ellipse 115% 50% at 50% 6%,
+            var(--sc-purple-glow) 0%,
+            rgba(66, 28, 150, 0.14) 32%,
+            rgba(35, 22, 105, 0.06) 54%,
+            transparent 76%
+        ),
+        radial-gradient(
+            ellipse 85% 38% at 15% 28%,
+            rgba(60, 80, 255, 0.26) 0%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 90% 42% at 88% 48%,
+            rgba(120, 45, 220, 0.25) 0%,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 110% 45% at 45% 68%,
+            rgba(35, 35, 170, 0.32) 0%,
+            transparent 74%
+        ),
+        linear-gradient(
+            180deg,
+            #05031a 0%,
+            var(--sc-indigo-950) 9%,
+            #0b0647 18%,
+            var(--sc-indigo-900) 27%,
+            #1d0b7c 35%,
+            #251092 42%,
+            #170c88 49%,
+            #0d0754 54%,
+            #04021b 59%,
+            var(--sc-black) 64%,
+            var(--sc-black) 100%
+        );
 }
 
-.rocketSize{
-    width: 25vw;
-    pointer-events: none;
+.sc-flow .sc-section,
+#startup_culture.sc-culture,
+.sc-flow .sc-support {
+    position: relative;
+    padding: clamp(56px, 7vw, 84px) 20px;
+    color: #ffffff;
+    background: transparent;
+}
+
+.sc-flow .sc-wrap {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.sc-flow h3 {
+    margin: 0 0 clamp(28px, 4.5vw, 44px);
+    font-family: "Urbanist", sans-serif;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-align: center;
+}
+
+.sc-flow .sc-support h3 {
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.sc-flow p {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.sc-flow .sc-lead {
+    text-align: left;
+}
+
+.sc-flow .sc-card {
+    border: 1px solid var(--sc-card-border);
+    border-radius: 14px;
+    padding: 16px 22px;
+    text-align: left;
+}
+
+.sc-flow .sc-culture .sc-card {
+    background: var(--sc-card-bg);
+    box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sc-flow .sc-card-wide {
+    margin-bottom: 32px;
+    padding: 18px 28px;
+}
+
+.sc-flow .sc-card p {
+    margin: 0;
+    text-align: inherit;
+}
+
+.sc-flow .sc-card p + p {
+    margin-top: 12px;
+}
+
+.sc-flow .sc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.sc-flow .sc-grid .sc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sc-flow .sc-timeline {
+    --sc-dot-size: 16px;
+    --sc-dot-top: 24px;
+    --sc-dot-center: 32px;
+    --sc-rail-gap: 40px;
+
+    position: relative;
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sc-flow .sc-timeline li {
+    position: relative;
+    display: flex;
+    margin-bottom: var(--sc-rail-gap);
+    list-style: none;
+}
+
+.sc-flow .sc-timeline li:last-child {
+    margin-bottom: 0;
+}
+
+/* Each item draws only to the next dot; the last item has no segment. */
+.sc-flow .sc-timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: var(--sc-dot-center);
+    bottom: calc(-1 * (var(--sc-rail-gap) + var(--sc-dot-center)));
+    left: calc(50% - 1px);
+    width: 2px;
+    background: var(--sc-purple-deep);
+}
+
+.sc-flow .sc-timeline li::after {
+    content: "";
+    position: absolute;
+    top: var(--sc-dot-top);
+    left: calc(50% - var(--sc-dot-size) / 2);
+    width: var(--sc-dot-size);
+    height: var(--sc-dot-size);
+    border-radius: 50%;
+    background: var(--sc-purple);
+    box-shadow: 0 0 12px #c81ab0;
+}
+
+.sc-flow .sc-timeline .sc-card {
+    --sc-enter-x: 32px;
+
+    width: calc(50% - 56px);
+    background: var(--sc-card-solid);
+    border-color: var(--sc-timeline-card-border);
+    box-shadow: 0 0 18px rgba(120, 60, 200, 0.3);
+    text-align: left;
+}
+
+.sc-flow .sc-timeline li:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.sc-flow .sc-timeline li:nth-child(even) .sc-card {
+    --sc-enter-x: -32px;
+    text-align: left;
+}
+
+.sc-flow .sc-timeline-card h4 {
+    margin: 4px 0 8px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+}
+
+.sc-flow .sc-timeline-card p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Cards slide out from the center rail; dots pop in on scroll. */
+.sc-flow .sc-timeline .sc-card,
+.sc-flow .sc-timeline li::after {
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-flow .sc-timeline .sc-card {
+    transform: translateX(var(--sc-enter-x)) scale(0.96);
+}
+
+.sc-flow .sc-timeline li::after {
+    transform: scale(0.4);
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sc-flow .sc-timeline li.sc-visible .sc-card {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.sc-flow .sc-timeline li.sc-visible::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-flow .sc-timeline .sc-card,
+    .sc-flow .sc-timeline li::after {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@media only screen and (max-width: 992px) {
+    .sc-flow .sc-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .sc-flow .sc-timeline {
+        --sc-rail-gap: 32px;
+    }
+
+    .sc-flow .sc-timeline li {
+        justify-content: flex-end;
+    }
+
+    .sc-flow .sc-timeline li:not(:last-child)::before {
+        left: 7px;
+    }
+
+    .sc-flow .sc-timeline li::after {
+        left: 0;
+    }
+
+    .sc-flow .sc-timeline li .sc-card,
+    .sc-flow .sc-timeline li:nth-child(even) .sc-card {
+        --sc-enter-x: -24px;
+
+        width: calc(100% - 32px);
+        text-align: left;
+    }
 }
 
 @media only screen and (max-width: 600px) {
-    .contentAlign{
-        width: 80vw;
-        margin-left:10vw;
+    .sc-flow .sc-section {
+        padding: 56px 16px;
     }
 
-    .rocketSize{
-        width: 50vw;
+    .sc-flow h3 {
+        margin-bottom: 28px;
+        font-size: clamp(1.65rem, 7vw, 2rem) !important;
+    }
+
+    .sc-flow .sc-support h3 {
+        margin-bottom: 20px;
+    }
+
+    .sc-flow .sc-lead {
+        font-size: 15.5px;
+        line-height: 1.65;
+    }
+
+    .sc-flow .sc-card {
+        border-radius: 12px;
+        padding: 14px 18px;
+    }
+
+    .sc-flow .sc-card-wide {
+        margin-bottom: 24px;
+        padding: 16px 20px;
+    }
+
+    .sc-flow .sc-grid {
+        gap: 18px;
+    }
+
+    .sc-flow .sc-timeline {
+        --sc-dot-top: 22px;
+        --sc-dot-center: 30px;
+        --sc-rail-gap: 28px;
+
+        margin-top: 40px;
+    }
+
+    .sc-flow .sc-timeline-card h4 {
+        font-size: 1.15rem;
+    }
+
+    .sc-flow .sc-timeline-card p {
+        font-size: 15px;
     }
 }

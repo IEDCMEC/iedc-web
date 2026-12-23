@@ -1,159 +1,131 @@
 import React from "react";
 import Wave from "react-wavify";
-import BGImageStar from "../Assets/svgs/Vector.svg";
-import BGImageGlobe from "../Assets/svgs/2.svg";
-import ThereForYou from "../Assets/home/ThereForYou.svg";
-import Rocket from "../Assets/svgs/Group 3.svg";
 import "../css/intro.css";
 
+const steps = [
+    { title: "IDEATE", text: "Bring your ideas and projects to IEDC." },
+    { title: "BUILD", text: "Ideation, prototyping and technical assistance." },
+    { title: "GET SUPPORT", text: "Financial assistance and industry mentorship." },
+    { title: "SCALE", text: "Grow into a sustainable startup venture." },
+];
+
+// Pops in the first time it scrolls into view
+const TimelineStep = ({ title, text }) => {
+    const ref = React.useRef(null);
+    const [visible, setVisible] = React.useState(false);
+
+    React.useEffect(() => {
+        if (!("IntersectionObserver" in window)) {
+            setVisible(true);
+            return undefined;
+        }
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.4, rootMargin: "0px 0px -10% 0px" }
+        );
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <li ref={ref} className={visible ? "sc-visible" : ""}>
+            <div className="sc-card sc-timeline-card">
+                <h4>{title}</h4>
+                <p>{text}</p>
+            </div>
+        </li>
+    );
+};
+
 const Intro = () => {
-    const startups = [
-        {
-            id: 1,
-            img: "startup1.png",
-            description: "first startup",
-        },
-        {
-            id: 2,
-            img: "startup2.jpg",
-            description: "second startup",
-        },
-    ];
-
-    const [startupId, setStartupId] = React.useState(null);
-
-    const startupClickHandler = (startupid) => {
-        setStartupId(startupid);
-    };
-
-    const returnToStartups = () => {
-        setStartupId(null);
-    };
-
     return (
         <div style={{ marginTop: "0", backgroundColor: "#BF2200" }}>
             <Wave
-                fill="#122B42"
+                fill="#070322"
                 paused={false}
-                options={{
-                    height: 60,
-                    amplitude: 50,
-                    speed: 0.3,
-                    points: 5,
-                }}
+                options={{ height: 60, amplitude: 50, speed: 0.3, points: 5 }}
             />
-            <section
-                className="about section z-depth-1"
-                id="startup_culture"
-                style={{
-                    marginTop: -10,
-                    backgroundColor: "#122B42",
-                    backgroundImage: "",
-                }}
-            >
-                <div
-                    className="contentAlign mobile-text"
-                    style={{ color: "white", textAlign: "center" }}
-                >
-                    {/* <img src={BGImageGlobe} className='responsive-img' style={{ marginBottom: '20px' }} alt="About us image" /> */}
-                    <h3>The Startup Culture</h3>
-                    <br />
-                    <p style={{ color: "white" }}>
-                        MEC has a wide network of students passionate about technology and learning
-                        and we nurture a system of guidance and support for those intending to bring
-                        their ideas into fruition. We consistently host technically stimulating
-                        workshops, talk sessions by accomplished entrepreneurs, design thinking
-                        workshops, exposure to business case studies, to hone the skill sets of our
-                        students as we are committed to the utopian dream of seeing each MECian live
-                        up to his/her true capabilities. We promote our startup culture by giving
-                        counsel and direction along with technical support and provide platforms to
-                        develop their entrepreneurial skills.
-                        <br />
-                        <br />
-                        Through its flagship annual symposium- ‘Technopreneur’, we have managed to
-                        scale our activities on a national level as well, having attracted the best
-                        minds in India for the symposium over the years. Dr. K. Radhakrishnan,
-                        former ISRO chairman, Mr. Kris Gopakrishnan, founder and former chairman of
-                        Infosys, etc to name a few from an elite legacy. Technopreneur has been a
-                        flagship event for MEC over the years and has lived up to the hype whenever
-                        it was organized garnering national attention. This year will be the 12th
-                        edition of Technopreneur.
-                    </p>
-                    {/* <div className="col s12 m6 offset-m1"> */}
-                    <br />
-                    <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href="https://www.freepik.com/free-photos-vectors/business"
-                    >
-                        <img
-                            src={Rocket}
-                            alt="about"
-                            className="responsive-img rocketSize"
-                            id="startup_img"
-                        />
-                    </a>
-                    {/* </div> */}
-                </div>
-            </section>
 
-            <div style={{ marginTop: "0", backgroundColor: "#122B42" }}>
-                <Wave
-                    fill="white"
-                    paused={false}
-                    options={{
-                        height: 60,
-                        amplitude: 50,
-                        speed: 0.3,
-                        points: 5,
-                    }}
-                />
+            <div className="sc-flow">
+                <section
+                    className="sc-section sc-culture"
+                    id="startup_culture"
+                    aria-labelledby="startup-culture-heading"
+                >
+                    <div className="sc-wrap">
+                        <h3 id="startup-culture-heading">The Startup Culture</h3>
+                        <div className="sc-card sc-card-wide">
+                            <p>
+                                MEC has a wide network of students passionate about technology and
+                                learning. We nurture a system of guidance and support for those
+                                intending to bring their ideas into fruition.
+                            </p>
+                        </div>
+                        <div className="sc-grid">
+                            <div className="sc-card">
+                                <p>
+                                    We consistently host technically stimulating workshops, talk
+                                    sessions by accomplished entrepreneurs, design thinking workshops
+                                    and exposure to business case studies, to hone the skill sets of
+                                    our students, as we are committed to the utopian dream of seeing
+                                    each MECian live up to his/her true capabilities.
+                                </p>
+                                <p>
+                                    We promote our startup culture by giving counsel and direction
+                                    along with technical support, and provide platforms to develop
+                                    their entrepreneurial skills.
+                                </p>
+                            </div>
+                            <div className="sc-card">
+                                <p>
+                                    Through its flagship annual symposium, ‘Technopreneur’, we have
+                                    managed to scale our activities to a national level, having
+                                    attracted the best minds in India over the years: Dr. K.
+                                    Radhakrishnan, former ISRO chairman, and Mr. Kris Gopalakrishnan,
+                                    co-founder of Infosys, to name a few from an elite legacy.
+                                </p>
+                                <p>
+                                    Technopreneur has been a flagship event for MEC over the years and
+                                    has lived up to the hype whenever it was organized, garnering
+                                    national attention. This year will be the 12th edition of
+                                    Technopreneur.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    className="sc-section sc-support"
+                    id="support"
+                    aria-labelledby="support-heading"
+                >
+                    <div className="sc-wrap">
+                        <h3 id="support-heading">We Are There For You</h3>
+                        <p className="sc-lead">
+                            Have an idea? Don't know how to implement it? We'll help you bring it to
+                            life. If you have a project or an idea in mind, we will provide you with the
+                            tools required to make it into a reality.
+                        </p>
+                        <ol className="sc-timeline">
+                            {steps.map((step) => (
+                                <TimelineStep key={step.title} title={step.title} text={step.text} />
+                            ))}
+                        </ol>
+                    </div>
+                </section>
             </div>
 
-            <section
-                className="section"
-                id="about"
-                style={{ backgroundColor: "white", paddingBottom: "5%", marginTop: -10 }}
-            >
-                <div className="contentAlign" style={{ color: "#BF2200", textAlign: "center" }}>
-                    {/* <img src={BGImageGlobe} className='responsive-img' style={{ marginBottom: '20px' }} alt="About us image" /> */}
-                    <h3>We are there for you</h3>
-                    <br />
-                    <img
-                        src={ThereForYou}
-                        alt="about"
-                        className="responsive-img rocketSize"
-                        id="startup_img"
-                    />
-                    <br />
-                    <br />
-                    <p style={{ color: "black" }}>
-                        Have an idea? Don't know how to implement it? We'll help you bring it to
-                        life. If you have a project or an idea in mind, we will provide you with the
-                        tools required to make it into a reality.
-                        <br />
-                        <br />
-                        IEDC MEC currently acts as a pre-incubator, we support various projects that
-                        our students work on, provide them financial assistance and help them with
-                        ideation and prototype development. We also provide them with mentorship and
-                        support from industry experts through our distinguished pool of mentors
-                        consisting of xMECians and accomplished entrepreneurs to scale their
-                        projects into sustainable and successful startup ventures.
-                    </p>
-                    <br />
-                </div>
-            </section>
-
-            <div style={{ backgroundColor: "white" }}>
+            <div style={{ backgroundColor: "#000000" }}>
                 <Wave
                     fill="#BF2200"
                     paused={false}
-                    options={{
-                        height: 50,
-                        amplitude: 60,
-                        speed: 0.3,
-                        points: 5,
-                    }}
+                    options={{ height: 50, amplitude: 60, speed: 0.3, points: 5 }}
                 />
             </div>
 
