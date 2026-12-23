@@ -1,11 +1,22 @@
 import React, { useEffect, useState, useRef } from "react";
 import M from "materialize-css/dist/js/materialize.min.js";
+import { useLocation } from "react-router-dom";
 import { HashLink as HLink } from "react-router-hash-link";
 import "../css/navbar.css"
 import linkpic from "../Assets/link_icon.svg";
 const Navbar = () => {
     const sidenavRef = useRef();
     const [sidenavInstance, setSidenavInstance] = useState(null);
+    const location = useLocation();
+
+    const isLinkActive = (to) => {
+        const [path, hash] = to.split("#");
+        if (hash) {
+            if (location.pathname !== path) return false;
+            return location.hash ? location.hash === `#${hash}` : hash === "home";
+        }
+        return location.pathname === to;
+    };
 
     useEffect(() => {
         setSidenavInstance(
@@ -96,9 +107,25 @@ const Navbar = () => {
             </div>
 
             <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "25vh" }}>
+                <li className="sidenav-close-item">
+                    <button
+                        type="button"
+                        className="sidenav-close-btn"
+                        aria-label="Close navigation menu"
+                        onClick={handleSideNavClick}
+                    >
+                        <i className="material-icons" aria-hidden="true">
+                            close
+                        </i>
+                    </button>
+                </li>
                 {links.map((link) => (
-                    <li key={link.id} onClick={handleSideNavClick}>
-                        <HLink className="black-text" style={{ textAlign: "center" }} to={link.to}>
+                    <li
+                        key={link.id}
+                        className={isLinkActive(link.to) ? "is-active" : ""}
+                        onClick={handleSideNavClick}
+                    >
+                        <HLink className="white-text" style={{ textAlign: "left" }} to={link.to}>
                             {link.Name}
                         </HLink>
                     </li>
@@ -106,9 +133,9 @@ const Navbar = () => {
                 <li>
                                 <a
                                     href="https://collab.iedcmec.in/"
-                                    className="black-text "
+                                    className="white-text"
                                     target="_blank"
-                                    style={{textAlign: "center"}}
+                                    style={{ textAlign: "left" }}
                                 >
                                     IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{width:"15px", height:"15px"}}/>
                                 </a>
