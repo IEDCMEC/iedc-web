@@ -120,6 +120,7 @@
 }
 
 .sc-flow .sc-lead {
+    color: rgba(226, 221, 246, 0.84);
     text-align: left;
 }
 
@@ -132,12 +133,16 @@
 
 .sc-flow .sc-culture .sc-card {
     background: var(--sc-card-bg);
-    box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 24px 36px -28px rgba(196, 180, 255, 0.22),
+        6px 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .sc-flow .sc-card-wide {
     margin-bottom: 32px;
     padding: 18px 28px;
+    text-align: center;
 }
 
 .sc-flow .sc-card p {
@@ -150,9 +155,26 @@
 }
 
 .sc-flow .sc-grid {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+}
+
+.sc-flow .sc-grid::before {
+    content: "";
+    position: absolute;
+    inset: 8% 0;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse 70% 60% at 50% 50%,
+        rgba(88, 74, 255, 0.18) 0%,
+        rgba(150, 60, 230, 0.09) 48%,
+        transparent 74%
+    );
+    filter: blur(22px);
+    pointer-events: none;
 }
 
 .sc-flow .sc-grid .sc-card {
@@ -233,10 +255,12 @@
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.01em;
+    text-transform: uppercase;
 }
 
 .sc-flow .sc-timeline-card p {
     margin: 0;
+    color: rgba(205, 199, 230, 0.78);
     line-height: 1.45;
 }
 
