@@ -165,6 +165,16 @@ const Navbar = () => {
                         </HLink>
                     </li>
                 ))}
+                <li key="projects" onClick={handleSideNavClick}>
+                    <a
+                        href="https://github.com/IEDCMEC/projects/blob/main/README.md"
+                        className="white-text"
+                        target="_blank"
+                        style={{ textAlign: "left" }}
+                    >
+                        Projects
+                    </a>
+                </li>
                 <li>
                     <a
                         href="https://collab.iedcmec.in/"
