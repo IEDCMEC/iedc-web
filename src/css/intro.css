@@ -18,67 +18,34 @@
     --sc-timeline-card-border: rgba(150, 90, 220, 0.3);
 
     position: relative;
-    margin-top: -10px;
+    margin-top: 0;
     color: #ffffff;
-    background:
-        linear-gradient(
-            180deg,
-            transparent 0%,
-            transparent 38%,
-            rgba(0, 0, 0, 0.14) 47%,
-            rgba(0, 0, 0, 0.44) 54%,
-            rgba(0, 0, 0, 0.82) 60%,
-            var(--sc-black) 65%,
-            var(--sc-black) 100%
-        ),
-        repeating-radial-gradient(
-            ellipse 105% 68% at 50% 108%,
-            transparent 0 96px,
-            rgba(88, 74, 255, 0.28) 152px,
-            transparent 224px
-        ),
-        repeating-radial-gradient(
-            ellipse 86% 52% at 50% 112%,
-            transparent 0 64px,
-            rgba(168, 62, 236, 0.2) 112px,
-            transparent 176px
-        ),
-        radial-gradient(
-            ellipse 115% 50% at 50% 6%,
-            var(--sc-purple-glow) 0%,
-            rgba(66, 28, 150, 0.14) 32%,
-            rgba(35, 22, 105, 0.06) 54%,
-            transparent 76%
-        ),
-        radial-gradient(
-            ellipse 85% 38% at 15% 28%,
-            rgba(60, 80, 255, 0.26) 0%,
-            transparent 70%
-        ),
-        radial-gradient(
-            ellipse 90% 42% at 88% 48%,
-            rgba(120, 45, 220, 0.25) 0%,
-            transparent 72%
-        ),
-        radial-gradient(
-            ellipse 110% 45% at 45% 68%,
-            rgba(35, 35, 170, 0.32) 0%,
-            transparent 74%
-        ),
-        linear-gradient(
-            180deg,
-            #05031a 0%,
-            var(--sc-indigo-950) 9%,
-            #0b0647 18%,
-            var(--sc-indigo-900) 27%,
-            #1d0b7c 35%,
-            #251092 42%,
-            #170c88 49%,
-            #0d0754 54%,
-            #04021b 59%,
-            var(--sc-black) 64%,
-            var(--sc-black) 100%
-        );
+    background: var(--sc-black);
+}
+
+.about-culture-bg {
+    position: relative;
+    background-color: var(--sc-black);
+    background-image: url("../Assets/home/bg(1).png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+.about-culture-bg::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 109px;
+    background: linear-gradient(180deg, rgba(16, 14, 117, 0) 0%, #100E75 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#startup_culture.sc-culture {
+    z-index: 1;
 }
 
 .sc-flow .sc-section,
@@ -88,6 +55,14 @@
     padding: clamp(56px, 7vw, 84px) 20px;
     color: #ffffff;
     background: transparent;
+}
+
+.sc-flow .sc-support {
+    background-color: #000000;
+    background-image: url("../Assets/home/bg(3).png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
 }
 
 .sc-flow .sc-wrap {
@@ -150,7 +125,7 @@
     text-align: inherit;
 }
 
-.sc-flow .sc-card p + p {
+.sc-flow .sc-card p+p {
     margin-top: 12px;
 }
 
@@ -167,12 +142,10 @@
     position: absolute;
     inset: 8% 0;
     z-index: -1;
-    background: radial-gradient(
-        ellipse 70% 60% at 50% 50%,
-        rgba(88, 74, 255, 0.18) 0%,
-        rgba(150, 60, 230, 0.09) 48%,
-        transparent 74%
-    );
+    background: radial-gradient(ellipse 70% 60% at 50% 50%,
+            rgba(88, 74, 255, 0.18) 0%,
+            rgba(150, 60, 230, 0.09) 48%,
+            transparent 74%);
     filter: blur(22px);
     pointer-events: none;
 }
@@ -291,6 +264,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .sc-flow .sc-timeline .sc-card,
     .sc-flow .sc-timeline li::after {
         opacity: 1;

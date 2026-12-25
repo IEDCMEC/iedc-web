@@ -42,21 +42,17 @@ const TimelineStep = ({ title, text }) => {
     );
 };
 
-const Intro = () => {
+const Intro = ({ children }) => {
     return (
-        <div style={{ marginTop: "0", backgroundColor: "#BF2200" }}>
-            <Wave
-                fill="#070322"
-                paused={false}
-                options={{ height: 60, amplitude: 50, speed: 0.3, points: 5 }}
-            />
-
+        <div style={{ marginTop: "0" }}>
             <div className="sc-flow">
-                <section
-                    className="sc-section sc-culture"
-                    id="startup_culture"
-                    aria-labelledby="startup-culture-heading"
-                >
+                <div className="about-culture-bg">
+                    {children}
+                    <section
+                        className="sc-section sc-culture"
+                        id="startup_culture"
+                        aria-labelledby="startup-culture-heading"
+                    >
                     <div className="sc-wrap">
                         <h3 id="startup-culture-heading">The Startup Culture</h3>
                         <div className="sc-card sc-card-wide">
@@ -99,6 +95,7 @@ const Intro = () => {
                         </div>
                     </div>
                 </section>
+                </div>
 
                 <section
                     className="sc-section sc-support"

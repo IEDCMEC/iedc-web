@@ -8,8 +8,9 @@ const Landing = () => {
   return (
     <div className="landing">
       <Home />
-      <About />
-      <Intro />
+      <Intro>
+        <About />
+      </Intro>
       <Contact />
     </div>
   );

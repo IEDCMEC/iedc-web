@@ -78,13 +78,12 @@ p {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
     scroll-margin-top: 72px;
     color: #f0eef6;
-    background-color: #000;
-    background-image: url("./Assets/home/about-figma-bg.png");
-    background-repeat: no-repeat;
-    background-position: center top;
-    background-size: 100% auto;
+    background: transparent;
 }
 
 .about-container {
@@ -108,7 +107,7 @@ p {
     margin: 0 0 clamp(1.35rem, 2.5vw, 2rem);
     color: #f8f7fb;
     font-family: "Urbanist", sans-serif;
-    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.5vw, 4.85rem);
     font-weight: 400;
     letter-spacing: -0.035em;
     line-height: 1.05;
@@ -119,17 +118,17 @@ p {
     margin: 0 0 1.1rem;
     color: #f0eef6;
     font-family: "Urbanist", sans-serif;
-    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    font-size: clamp(1.08rem, 1.4vw, 1.25rem);
     line-height: 1.55;
     text-align: left;
 }
 
 .about-visual {
     position: relative;
-    width: min(100%, 463px);
+    width: min(100%, 486px);
     max-width: 100%;
     aspect-ratio: 1;
-    justify-self: center;
+    justify-self: end;
 }
 
 .about-visual img {
@@ -421,12 +420,9 @@ form input[type="submit"]:active {
         gap: 1rem;
         padding: 3.5rem 1.25rem 3rem;
     }
-    .about-section {
-        background-position: center top;
-        background-size: cover;
-    }
     .about-visual {
         width: min(78vw, 320px);
+        justify-self: center;
     }
     .about-copy > p {
         font-size: 0.95rem;
@@ -441,11 +437,6 @@ form input[type="submit"]:active {
 }
 
 @media only screen and (min-width: 601px) and (max-width: 780px) {
-    .about-section {
-        background-position: center top;
-        background-size: cover;
-    }
-
     .about-container {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
@@ -454,5 +445,6 @@ form input[type="submit"]:active {
 
     .about-visual {
         width: min(55vw, 360px);
+        justify-self: center;
     }
 }
