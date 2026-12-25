@@ -1,65 +1,325 @@
-@media screen and (min-width: 993px) {
-    #red_blog {
-        color: white;
-        font-size: 16px;
-        background-color: #bf2200;
-        outline: none;
-        border-radius: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        height: 40px;
-        width: 80px;
-        margin-top: 10px;
-    }
+/* ================================ GLOBAL STYLES ================================ */
+
+html, body, #root, .App { width: 100%; min-height: 100%; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body { overflow-x: hidden; background: transparent; }
+
+/* ================================ HERO SECTION ================================ */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+
+    background-color: #000000;
+    background-image: url("../Assets/hero-background.png");
+    background-size: cover;
+    background-position: center top; /* keeps the upper loop aligned with the reference */
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    border-radius: 0;
 }
-@media screen and (max-width: 992px) {
-    #red_blog {
-        display: none;
-    }
-}
-@media screen and (max-width: 992px) {
-    #mob_blog {
-        position: fixed !important;
-        color: white;
-        font-size: 16px;
-        top: 0.7%;
-        right: 2.5%;
-        background-color: #bf2200;
-        outline: none;
-        border-radius: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        height: 38px;
-        width: 70px;
-        z-index: 997;
-        margin-top: 3px;
-    }
+.custom-navbar {
+    position: relative;
+    overflow: hidden;
+
+    background-color: rgba(17, 17, 17, 0.35);
+    background-image: url("../Assets/hero-background.png");
+    background-size: cover;
+    background-position: 68% top;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
 }
 
-@media screen and (min-width: 993px) {
-    #mob_blog {
-        display: none;
-    }
+/* Dark glass tint over the image inside the bar so text stays readable */
+.custom-navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.custom-navbar > * {
+    position: relative;
+    z-index: 1;
+}
+/* Optional: blends the top/bottom edges seamlessly into pure black */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        rgba(0, 0, 0, 0) 14%,
+        rgba(0, 0, 0, 0) 86%,
+        #000000 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.site-navbar,
+.hero-section > *:not(.site-navbar) {
+    position: relative;
+    z-index: 2;
+}
+
+/* ================================ NAVBAR ================================ */
+
+.site-navbar { position: absolute; top: 34px; left: 0; width: 100%; z-index: 1000;
+
+display: flex;
+justify-content: center;
+
+padding: 0 20px;
+box-sizing: border-box;
+
+
+}
+
+.custom-navbar { width: 100%; max-width: 1068px; min-height: 72px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: rgba(17, 17, 17, 0.2);
+border: 1px solid rgba(255, 255, 255, 0.15);
+border-radius: 13px;
+
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+
+position: relative;
+box-sizing: border-box;
+
+
+}
+
+.desktop-nav { width: 100%;
+
+display: flex;
+align-items: center;
+justify-content: space-evenly;
+
+padding: 0 12px;
+gap: 12px;
+
+
+}
+
+/* Navigation links */
+
+.nav-item { position: relative;
+
+color: #ffffff !important;
+text-decoration: none !important;
+
+font-family: "Roboto Mono", monospace;
+font-size: 14px;
+font-weight: 500;
+
+white-space: nowrap;
+
+background: transparent !important;
+border: none;
+
+transition: color 0.3s ease;
+
+
+}
+
+/* Remove underline */
+
+.nav-item::after, .nav-item.active::after { display: none !important; content: none !important; }
+
+.nav-item:hover { color: #ed42d5 !important; text-decoration: none !important; }
+
+.nav-item.active { color: #ffffff !important; text-decoration: none !important; }
+
+/* ================================ BLOG BUTTON ================================ */
+
+.nav-blog { min-width: 63px; height: 40px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 0 10px;
+box-sizing: border-box;
+
+color: #ffffff !important;
+background: #a900a7;
+
+border-radius: 7px;
+border: none;
+
+text-decoration: none !important;
+
+font-family: "Roboto Mono", monospace;
+font-size: 18.11px;
+font-weight: 500;
+line-height: 26.18px;
+letter-spacing: 0;
+
+text-transform: uppercase;
+white-space: nowrap;
+
+transition: background 0.3s ease;
+
+
+}
+
+.nav-blog:hover { background: #d000bd; color: #ffffff !important; text-decoration: none !important; }
+
+/* ================================ MOBILE MENU ================================ */
+
+.mobile-menu-toggle, .mobile-nav { display: none; }
+
+/* ================================ TABLET ================================ */
+
+@media (max-width: 1100px) {
+
+.custom-navbar {
+    max-width: 95%;
+}
+
+.desktop-nav {
+    gap: 8px;
+    padding: 0 8px;
+}
+
+.nav-item {
+    font-size: 11px;
+}
+
+.nav-blog {
+    font-size: 13px;
+    min-width: 55px;
+    height: 36px;
 }
 
 
+}
 
-.navbar nav ul a {
-    white-space: nowrap;
+@media (max-width: 768px) {
+
+.site-navbar {
+    top: 18px;
+    padding: 0 16px;
+}
+
+.custom-navbar {
+    min-height: 60px;
+    justify-content: flex-end;
+    padding: 0 20px;
+}
+
+.desktop-nav {
+    display: none;
+}
+
+.mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    padding: 8px;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 2px;
+
+    background: #ffffff;
+    display: block;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+    top: 70px;
+    left: 0;
+
+    width: 100%;
+
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+
+    gap: 8px;
+}
+
+.mobile-nav-item {
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+    padding: 12px;
+
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    text-align: center;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+    color: #ed42d5 !important;
+    background: transparent;
+    text-decoration: none !important;
+}
+
+.mobile-blog {
+    background: #a900a7;
+    border-radius: 8px;
+}
+
+.hero-section {
+    min-height: 100svh;
+    background-position: center center;
 }
 
 
-@media screen and (min-width: 993px) and (max-width: 1280px) {
-    .navbar nav .container {
-        width: 95%;
-    }
 }
 
 
-.navbar .nav_img {
-    background-color: #ffffff;
+@media (max-width: 380px) {
+
+.site-navbar {
+    padding: 0 10px;
+}
+
+.custom-navbar {
+    min-height: 55px;
+}
+
+.hero-section {
+    background-position: center center;
+}
+
+
 }

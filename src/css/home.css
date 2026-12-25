@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+/* ===================================== GLOBAL STYLES ===================================== */
+
+html, body, #root, .App, .landing { width: 100%; min-height: 100%; margin: 0 !important; padding: 0 !important; }
+
+html { scroll-behavior: smooth; }
+
+body { overflow-x: hidden; background: #000; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ===================================== HERO SECTION ===================================== */
+
+.hero-section { position: relative;
+
+width: 100%;
+min-height: 100vh;
+min-height: 100svh;
+
+margin: 0 !important;
+padding: 0;
+
+display: flex;
+align-items: center;
+
+overflow: hidden;
+
+background-color: #000;
+background-image: url("../Assets/hero-background.png");
+
+background-size: cover;
+background-position: center center;
+background-repeat: no-repeat;
+
+isolation: isolate;
+
+
+}
+
+/* Background overlay */
+
+.hero-overlay { position: absolute; inset: 0;
+
+background: rgba(0, 0, 0, 0.12);
+
+pointer-events: none;
+z-index: 0;
+
+
+}
+
+/* ===================================== HERO CONTENT ===================================== */
+
+.hero-content { position: relative; z-index: 2;
+
+width: 100%;
+max-width: 1521px;
+
+margin: 0 auto;
+padding: 460px 8.7%;
+
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+justify-content: center;
+
+
+}
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../Assets/hero-background.png") center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.55) 48%, #000 85%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.55) 48%, #000 85%);
+    pointer-events: none;
+    z-index: 0;
+}
+/* Main heading */
+
+.hero-title { font-family: "Urbanist", sans-serif !important;
+
+font-size: clamp(55px, 7.45vw, 113.29px) !important;
+font-weight: 600 !important;
+
+line-height: 0.95 !important;
+letter-spacing: -0.04em;
+
+margin: 0 !important;
+
+color: #fff;
+
+background: radial-gradient(
+    45% 100% at 50% 50%,
+    #FFFFFF 30%,
+    rgba(255, 255, 255, 0.35) 100%
+);
+
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+
+
+}
+.hero-title,
+.hero-subtitle {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.35) 0%,   /* dim on the left */
+        rgba(255, 255, 255, 0.7) 40%,   /* fading in */
+        #ffffff 75%,                    /* bright white on the right */
+        #ffffff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+/* Subtitle */
+
+.hero-subtitle { font-family: "Urbanist", sans-serif;
+
+font-size: clamp(22px, 2.8vw, 42.48px);
+font-weight: 500;
+
+line-height: 1.4;
+letter-spacing: 0;
+
+color: rgba(255, 255, 255, 0.9);
+
+margin: 16px 0 24px;
+
+
+}
+
+/* ===================================== SOCIAL MEDIA ICONS ===================================== */
+
+.hero-socials { display: flex; align-items: center; justify-content: flex-start;
+
+gap: 35px;
+
+margin-left: 130px;
+margin-top: 5px;
+
+position: relative;
+z-index: 3;
+
+
+}
+
+.hero-socials a { display: flex; align-items: center; justify-content: center;
+
+width: 24px;
+height: 24px;
+
+color: #fff !important;
+
+font-size: 21px;
+
+text-decoration: none !important;
+
+transition: transform 0.3s ease, color 0.3s ease;
+
+
+}
+
+.hero-socials a:hover { color: #ed42d5 !important; transform: translateY(-4px); }
+
+.x-icon { font-size: 18px; font-weight: 500; }
+
+/* ===================================== ANNOUNCEMENTS ===================================== */
+
+.announcements-section { width: 100%;
+
+padding: 50px 20px;
+
+text-align: center;
+
+box-sizing: border-box;
+
+
+}
+
+.announcements-section h3 { color: #bf2200; margin-bottom: 45px; }
+
+/* ===================================== TABLET RESPONSIVENESS ===================================== */
+
+@media (max-width: 992px) {
+
+.hero-section {
+    background-position: center center;
+}
+
+.hero-content {
+    padding: 0 6%;
+}
+
+.hero-title {
+    font-size: clamp(55px, 9vw, 85px) !important;
+}
+
+.hero-subtitle {
+    font-size: clamp(22px, 3.5vw, 32px);
+}
+
+.hero-socials {
+    margin-left: 80px;
+    gap: 30px;
+}
+
+
+}
+
+/* ===================================== MOBILE RESPONSIVENESS ===================================== */
+
+@media (max-width: 600px) {
+
+.hero-section {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-position: 55% center;
+    background-size: cover;
+}
+
+.hero-content {
+    padding: 0 25px;
+    align-items: flex-start;
+}
+
+.hero-title {
+    font-size: clamp(48px, 12vw, 72px) !important;
+    line-height: 1 !important;
+}
+
+.hero-subtitle {
+    font-size: clamp(17px, 4.5vw, 24px);
+    line-height: 1.5;
+
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.hero-socials {
+    margin-left: 5px;
+    gap: 28px;
+}
+
+.hero-socials a {
+    font-size: 19px;
+}
+
+
+}
+
+/* ===================================== SMALL MOBILE ===================================== */
+
+@media (max-width: 360px) {
+
+.hero-title {
+    font-size: 45px !important;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+}
+
+.hero-socials {
+    gap: 22px;
+}
+
+
+}
