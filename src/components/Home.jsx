@@ -84,14 +84,10 @@ const Home = () => {
                 </div>
             </section>
 
-            <div className="container center">
-                <EventsShowcase />
-            </div>
-
             {/*.....................Events & Past Events Row .............*/}
 
             <PastEventsSection />
-        </div>
+        </>
     );
 };
 
