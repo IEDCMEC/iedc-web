@@ -242,7 +242,7 @@ const Contact = () => {
                 <div
                     id="Copyright"
                     style={{
-                        backgroundColor: "rgb(18, 43, 66);",
+                        backgroundColor: "rgb(18, 43, 66)",
                         paddingBottom: "1rem",
                     }}
                 >

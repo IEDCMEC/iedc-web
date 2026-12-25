@@ -4,7 +4,7 @@ import "materialize-css/dist/css/materialize.min.css";
 import HeaderImage from "../Assets/svgs/Frame1.png";
 import announcementsData from "../announcement_data.json";
 import Announcements from "./Announcement/Announcements";
-import EventsShowcase from "./Events/EventsShowcase";
+import PastEventsSection from "./Events/PastEventsSection";
 const Home = () => {
     // useEffect(() => {
     //   fetch("https://raw.githubusercontent.com/IEDCMEC/data/master/data.json")
@@ -87,7 +87,11 @@ const Home = () => {
             <div className="container center">
                 <EventsShowcase />
             </div>
-        </>
+
+            {/*.....................Events & Past Events Row .............*/}
+
+            <PastEventsSection />
+        </div>
     );
 };
 
