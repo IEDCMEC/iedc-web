@@ -1,30 +1,15 @@
-import React, { useState } from "react";
-export default function Cards(props) {
-    const [mousehover, setMouseHover] = useState(false);
+import React from "react";
+
+export default function Cards({ summary, link }) {
     return (
-        <div>
-            {props.link ? (
-                <div>
-                    <p style={{ wordWrap: "break-word", textAlign: "justify" }}>{props.summary}</p>
-                    <p>
-                        {" "}
-                        For more details visit: <br />
-                        <a
-                            href={props.link}
-                            style={{
-                                fontSize: "1.1rem",
-                                color: mousehover ? "black" : "#BF2200",
-                                wordWrap: "break-word",
-                            }}
-                            onMouseOut={() => setMouseHover(!mousehover)}
-                            onMouseEnter={() => setMouseHover(!mousehover)}
-                        >
-                            {props.link}
-                        </a>
-                    </p>
-                </div>
-            ) : (
-                <p style={{ textAlign: "justify" }}>{props.summary}</p>
+        <div className="announcement-card-content">
+            <p className="announcement-summary">
+                {summary || "Details for this announcement will be available soon."}
+            </p>
+            {link && (
+                <a className="announcement-link" href={link}>
+                    Read More
+                </a>
             )}
         </div>
     );

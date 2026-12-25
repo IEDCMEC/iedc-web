@@ -1,13 +1,163 @@
-#announcement_dropdown_icon {
-    background: none;
-    border: none;
-    padding: 0 !important;
-    cursor: pointer;
-    font-family: Quicksand, sans-serif;
-    color: #bf2200;
-    transition: transform 0.15s ease-in-out;
+.announcements-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: clamp(3.5rem, 7vw, 6rem) 1.5rem;
+    overflow: hidden;
+    box-sizing: border-box;
+    color: #f5f4fa;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(49, 39, 93, 0.24), transparent 54%),
+        #000;
 }
 
-#announcement_dropdown_icon:hover {
-    color: black;
+.announcements-section::before {
+    position: absolute;
+    z-index: -1;
+    top: -13rem;
+    left: 50%;
+    width: min(60rem, 100%);
+    height: 24rem;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(42, 84, 210, 0.18), rgba(103, 27, 204, 0.1) 36%, transparent 70%);
+    content: "";
+    transform: translateX(-50%);
+}
+
+.announcements-inner {
+    width: 100%;
+    max-width: 1223px;
+    margin: 0 auto;
+}
+
+.announcements-section h2 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    color: #f8f7fb;
+    font-family: "Urbanist", sans-serif;
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-align: center;
+}
+
+.announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.announcement-box {
+    display: flex;
+    min-width: 0;
+    min-height: clamp(280px, 27vw, 380px);
+    flex-direction: column;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+    border: 1px solid #222;
+    border-radius: 22px;
+    background: #080808;
+    box-sizing: border-box;
+}
+
+.announcement-title {
+    margin: 0 0 1rem;
+    color: #f4f2f8;
+    font-family: "Urbanist", sans-serif;
+    font-size: clamp(1.05rem, 1.35vw, 1.2rem) !important;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.announcement-card-content {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.announcement-summary {
+    margin: 0 0 1.15rem;
+    color: #c4c1cc;
+    font-family: "Urbanist", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.announcement-link {
+    display: inline-flex;
+    min-height: 1.9rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid #aaa7b2;
+    border-radius: 999px;
+    color: #efedf4;
+    font-family: "Urbanist", sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.announcement-link:hover,
+.announcement-link:focus-visible {
+    border-color: #b7a3ff;
+    color: #fff;
+    background-color: rgba(139, 103, 255, 0.14);
+}
+
+.announcement-link:focus-visible {
+    outline: 2px solid #c5a5ff;
+    outline-offset: 3px;
+}
+
+.announcements-empty {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid #29272e;
+    border-radius: 16px;
+    color: #c4c1cc;
+    font-size: 1rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .announcements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .announcement-box {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .announcements-section {
+        padding: 3rem 1rem 3.5rem;
+    }
+
+    .announcements-section h2 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(2.35rem, 11vw, 3.25rem);
+    }
+
+    .announcements-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.8rem;
+    }
+
+    .announcement-box {
+        min-height: 0;
+        padding: 1.15rem;
+        border-radius: 15px;
+    }
 }
