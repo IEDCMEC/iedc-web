@@ -1,11 +1,57 @@
 import React, { useEffect, useState, useRef } from "react";
 import M from "materialize-css/dist/js/materialize.min.js";
+import { useLocation } from "react-router-dom";
 import { HashLink as HLink } from "react-router-hash-link";
 import "../css/navbar.css"
 import linkpic from "../Assets/link_icon.svg";
+const SECTION_IDS = ["home", "events", "contact"];
+
 const Navbar = () => {
     const sidenavRef = useRef();
     const [sidenavInstance, setSidenavInstance] = useState(null);
+    const [activeSection, setActiveSection] = useState("home");
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.pathname !== "/") {
+            return undefined;
+        }
+
+        const updateActiveSection = () => {
+            if (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 20
+            ) {
+                setActiveSection("contact");
+                return;
+            }
+
+            const triggerLine = window.innerHeight * 0.35;
+            let current = "home";
+
+            SECTION_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= triggerLine) {
+                    current = id;
+                }
+            });
+
+            setActiveSection(current);
+        };
+
+        updateActiveSection();
+        window.addEventListener("scroll", updateActiveSection, { passive: true });
+        return () => window.removeEventListener("scroll", updateActiveSection);
+    }, [location.pathname]);
+
+    const isLinkActive = (to) => {
+        const [path, hash] = to.split("#");
+        if (hash) {
+            if (location.pathname !== path) return false;
+            return activeSection === hash;
+        }
+        return location.pathname === to;
+    };
 
     useEffect(() => {
         setSidenavInstance(
@@ -23,7 +69,7 @@ const Navbar = () => {
         { id: 3, Name: "Team", to: "/team" },
         { id: 4, Name: "Catalyst", to: "/catalyst" },
         { id: 5, Name: "Pre-Incubation", to: "/preIncubation" },
-        { id: 6, Name: "Leaderboard", to:"/leaderboard"}
+        { id: 6, Name: "Leaderboard", to: "/leaderboard" }
     ];
 
     const handleSideNavClick = () => {
@@ -79,11 +125,11 @@ const Navbar = () => {
                                     className="black-text "
                                     target="_blank"
                                 >
-                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{width:"16px", height:"16px"}}/>
+                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "16px", height: "16px" }} />
                                 </a>
                             </li>
                             <li key="blog" >
-                            <a id="red_blog"
+                                <a id="red_blog"
                                     href="https://blog.iedcmec.in/"
                                     target="_blank" rel="noopener noreferrer"
                                 >
@@ -95,34 +141,60 @@ const Navbar = () => {
                 </nav>
             </div>
 
-            <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "25vh" }}>
+            <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "140px" }}>
+                <li className="sidenav-close-item">
+                    <button
+                        type="button"
+                        className="sidenav-close-btn"
+                        aria-label="Close navigation menu"
+                        onClick={handleSideNavClick}
+                    >
+                        <i className="material-icons" aria-hidden="true">
+                            close
+                        </i>
+                    </button>
+                </li>
                 {links.map((link) => (
-                    <li key={link.id} onClick={handleSideNavClick}>
-                        <HLink className="black-text" style={{ textAlign: "center" }} to={link.to}>
+                    <li
+                        key={link.id}
+                        className={isLinkActive(link.to) ? "is-active" : ""}
+                        onClick={handleSideNavClick}
+                    >
+                        <HLink className="white-text" style={{ textAlign: "left" }} to={link.to}>
                             {link.Name}
                         </HLink>
                     </li>
                 ))}
-                <li>
-                                <a
-                                    href="https://collab.iedcmec.in/"
-                                    className="black-text "
-                                    target="_blank"
-                                    style={{textAlign: "center"}}
-                                >
-                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{width:"15px", height:"15px"}}/>
-                                </a>
-                            </li>
-                </ul>
-                    <a  key="blog" id="mob_blog"
-                        href="https://blog.iedcmec.in/"
-                        style={{ textAlign: "center" }}
-                        target="_blank" rel="noopener noreferrer"
+                <li key="projects" onClick={handleSideNavClick}>
+                    <a
+                        href="https://github.com/IEDCMEC/projects/blob/main/README.md"
+                        className="white-text"
+                        target="_blank"
+                        style={{ textAlign: "left" }}
                     >
-                        Blog
+                        Projects
                     </a>
-                
-            
+                </li>
+                <li>
+                    <a
+                        href="https://collab.iedcmec.in/"
+                        className="white-text"
+                        target="_blank"
+                        style={{ textAlign: "left" }}
+                    >
+                        IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "15px", height: "15px" }} />
+                    </a>
+                </li>
+            </ul>
+            <a key="blog" id="mob_blog"
+                href="https://blog.iedcmec.in/"
+                style={{ textAlign: "center" }}
+                target="_blank" rel="noopener noreferrer"
+            >
+                Blog
+            </a>
+
+
         </div>
     );
 };

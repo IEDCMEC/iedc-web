@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap");
+
 @media screen and (min-width: 993px) {
     #red_blog {
         color: white;
@@ -14,11 +16,13 @@
         margin-top: 10px;
     }
 }
+
 @media screen and (max-width: 992px) {
     #red_blog {
         display: none;
     }
 }
+
 @media screen and (max-width: 992px) {
     #mob_blog {
         position: fixed !important;
@@ -69,4 +73,69 @@
         padding: 0 9px;
         font-size: 14px;
     }
+}
+
+#mobile-nav {
+    width: 238px;
+    background: linear-gradient(180deg, rgba(0, 4, 126, 0.2) 0%, rgba(170, 6, 145, 0.2) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+#mobile-nav li:not(.sidenav-close-item) {
+    position: relative;
+    margin-left: 24px;
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 0.2s ease;
+}
+
+#mobile-nav li.is-active {
+    border-left-color: #ffffff;
+}
+
+#mobile-nav li.is-active::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+#mobile-nav li>a {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 16.34px;
+    line-height: 23.63px;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    height: 60px;
+}
+
+#mobile-nav li>a img {
+    filter: brightness(0) invert(1);
+    margin-left: 6px;
+}
+
+#mobile-nav .sidenav-close-item {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    line-height: 1;
+}
+
+#mobile-nav .sidenav-close-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
