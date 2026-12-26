@@ -84,7 +84,7 @@
 .announcement-summary {
     margin: 0 0 1.15rem;
     color: #c4c1cc;
-    font-family: "Urbanist", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.95rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -101,7 +101,7 @@
     border: 1px solid #aaa7b2;
     border-radius: 999px;
     color: #efedf4;
-    font-family: "Urbanist", sans-serif;
+    font-family: "Roboto Mono", monospace;
     font-size: 0.82rem;
     line-height: 1.2;
     text-decoration: none;

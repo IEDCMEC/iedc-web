@@ -53,48 +53,48 @@ const Intro = ({ children }) => {
                         id="startup_culture"
                         aria-labelledby="startup-culture-heading"
                     >
-                    <div className="sc-wrap">
-                        <h3 id="startup-culture-heading">The Startup Culture</h3>
-                        <div className="sc-card sc-card-wide">
-                            <p>
-                                MEC has a wide network of students passionate about technology and
-                                learning. We nurture a system of guidance and support for those
-                                intending to bring their ideas into fruition.
-                            </p>
-                        </div>
-                        <div className="sc-grid">
-                            <div className="sc-card">
+                        <div className="sc-wrap">
+                            <h3 id="startup-culture-heading">The Startup Culture</h3>
+                            <div className="sc-card sc-card-wide">
                                 <p>
-                                    We consistently host technically stimulating workshops, talk
-                                    sessions by accomplished entrepreneurs, design thinking workshops
-                                    and exposure to business case studies, to hone the skill sets of
-                                    our students, as we are committed to the utopian dream of seeing
-                                    each MECian live up to his/her true capabilities.
-                                </p>
-                                <p>
-                                    We promote our startup culture by giving counsel and direction
-                                    along with technical support, and provide platforms to develop
-                                    their entrepreneurial skills.
+                                    MEC has a wide network of students passionate about technology and
+                                    learning. We nurture a system of guidance and support for those
+                                    intending to bring their ideas into fruition.
                                 </p>
                             </div>
-                            <div className="sc-card">
-                                <p>
-                                    Through its flagship annual symposium, ‘Technopreneur’, we have
-                                    managed to scale our activities to a national level, having
-                                    attracted the best minds in India over the years: Dr. K.
-                                    Radhakrishnan, former ISRO chairman, and Mr. Kris Gopalakrishnan,
-                                    co-founder of Infosys, to name a few from an elite legacy.
-                                </p>
-                                <p>
-                                    Technopreneur has been a flagship event for MEC over the years and
-                                    has lived up to the hype whenever it was organized, garnering
-                                    national attention. This year will be the 12th edition of
-                                    Technopreneur.
-                                </p>
+                            <div className="sc-grid">
+                                <div className="sc-card">
+                                    <p>
+                                        We consistently host technically stimulating workshops, talk
+                                        sessions by accomplished entrepreneurs, design thinking workshops
+                                        and exposure to business case studies, to hone the skill sets of
+                                        our students, as we are committed to the utopian dream of seeing
+                                        each MECian live up to his/her true capabilities.
+                                    </p>
+                                    <p>
+                                        We promote our startup culture by giving counsel and direction
+                                        along with technical support, and provide platforms to develop
+                                        their entrepreneurial skills.
+                                    </p>
+                                </div>
+                                <div className="sc-card">
+                                    <p>
+                                        Through its flagship annual symposium, ‘Technopreneur’, we have
+                                        managed to scale our activities to a national level, having
+                                        attracted the best minds in India over the years: Dr. K.
+                                        Radhakrishnan, former ISRO chairman, and Mr. Kris Gopalakrishnan,
+                                        co-founder of Infosys, to name a few from an elite legacy.
+                                    </p>
+                                    <p>
+                                        Technopreneur has been a flagship event for MEC over the years and
+                                        has lived up to the hype whenever it was organized, garnering
+                                        national attention. This year will be the 12th edition of
+                                        Technopreneur.
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
                 </div>
 
                 <section
@@ -120,17 +120,22 @@ const Intro = ({ children }) => {
 
             <div style={{ backgroundColor: "#000000" }}>
                 <Wave
-                    fill="#BF2200"
+                    fill="#0E0B6C"
                     paused={false}
                     options={{ height: 50, amplitude: 60, speed: 0.3, points: 5 }}
                 />
             </div>
 
-            <section style={{ backgroundColor: "#BF2200", marginTop: -7 }}>
+            <section
+                style={{
+                    background: "linear-gradient(180deg, #0E0B6C 0%, #000000 100%)",
+                    marginTop: -7,
+                }}
+            >
                 <div style={{ textAlign: "center", paddingBottom: "50px" }}>
                     <div>
                         <div className="col s12 m5" style={{ color: "white", paddingTop: "10vh" }}>
-                            <h3>Incubation</h3>
+                            <h3 style={{ fontFamily: '"Urbanist", sans-serif' }}>Incubation</h3>
                         </div>
 
                         <div className="container" style={{ marginTop: "50px" }}>
@@ -142,7 +147,7 @@ const Intro = ({ children }) => {
                                         href="https://www.freepik.com/free-photos-vectors/business"
                                     >
                                         <img
-                                            src={require("../Assets/home/projects.svg")}
+                                            src={require("../Assets/home/projects_image_iedc.png")}
                                             alt="about"
                                             className="responsive-img"
                                             id="about_img"
@@ -151,7 +156,13 @@ const Intro = ({ children }) => {
                                     </a>
                                 </div>
                                 <div className="col s12 m6 offset-m1">
-                                    <p style={{ color: "white", textAlign: "left" }}>
+                                    <p
+                                        style={{
+                                            color: "white",
+                                            textAlign: "left",
+                                            fontFamily: '"Inter", sans-serif',
+                                        }}
+                                    >
                                         Having an exciting idea in your mind and not having the
                                         means to fulfill it can be frustrating. Well, good news!
                                         Here’s a platform where you can work in collaboration with
@@ -168,8 +179,8 @@ const Intro = ({ children }) => {
                                         target="_blank"
                                         className="btn waves-effect "
                                         style={{
-                                            color: "#BF2200",
-                                            backgroundColor: "white",
+                                            color: "white",
+                                            backgroundColor: "#AA0691",
                                             fontWeight: "500",
                                         }}
                                     >
