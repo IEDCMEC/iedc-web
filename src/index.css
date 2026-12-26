@@ -54,12 +54,24 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: "Poppins", sans-serif;
+    font-family: "Urbanist", sans-serif;
 }
 
 p {
-    font-family: "Quicksand", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 120%;
+}
+
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+.btn,
+.btn-large,
+.btn-small,
+.btn-flat,
+a.btn {
+    font-family: "Roboto Mono", monospace;
 }
 
 .nav_img {
@@ -90,16 +102,17 @@ p {
     display: grid;
     width: 100%;
     max-width: 1395px;
-    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    grid-template-columns: minmax(0, 620px) minmax(280px, 486px);
+    justify-content: center;
     align-items: center;
-    gap: clamp(2rem, 6vw, 5rem);
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
     margin: 0 auto;
     padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 4rem) clamp(4rem, 8vw, 7rem);
     box-sizing: border-box;
 }
 
 .about-copy {
-    max-width: 760px;
+    max-width: 620px;
     text-align: left;
 }
 
@@ -114,11 +127,11 @@ p {
     text-align: left;
 }
 
-.about-copy > p {
+.about-section .about-copy > p {
     margin: 0 0 1.1rem;
     color: #f0eef6;
-    font-family: "Urbanist", sans-serif;
-    font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
     line-height: 1.55;
     text-align: left;
 }
@@ -128,7 +141,7 @@ p {
     width: min(100%, 486px);
     max-width: 100%;
     aspect-ratio: 1;
-    justify-self: end;
+    justify-self: center;
 }
 
 .about-visual img {

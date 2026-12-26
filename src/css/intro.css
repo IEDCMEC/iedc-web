@@ -86,12 +86,17 @@
     text-align: left;
 }
 
-.sc-flow p {
+.sc-flow .sc-section p {
     margin: 0;
     font-family: "Space Grotesk", sans-serif;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.65;
+}
+
+#startup_culture.sc-culture p {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
 }
 
 .sc-flow .sc-lead {
