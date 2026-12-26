@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
-import IEDC from "../Assets/logo.png";
+import React from "react";
 import "materialize-css/dist/css/materialize.min.css";
-import HeaderImage from "../Assets/svgs/Frame1.png";
 import announcementsData from "../announcement_data.json";
 import Announcements from "./Announcement/Announcements";
 import PastEventsSection from "./Events/PastEventsSection";
+import "../css/home.css";
 const Home = () => {
     // useEffect(() => {
     //   fetch("https://raw.githubusercontent.com/IEDCMEC/data/master/data.json")
@@ -14,52 +13,39 @@ const Home = () => {
 
     return (
         <>
-            <div className="container center" id="home">
-                <div className="row">
-                    <div
-                        className="col s12 m6 mr2"
-                        style={{
-                            height: "60vh",
-                            display: "flex",
-                            flexDirection: "column",
-                            justifyContent: "center",
-                        }}
-                    >
-                        <img
-                            src={IEDC}
-                            className="iedc_img"
-                            style={{ pointerEvents: "none" }}
-                            alt="logo"
-                        />
-                        <div
-                            className="row"
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-evenly",
-                                marginTop: "20px",
-                            }}
+            <section className="hero-section" id="home" aria-labelledby="home-title">
+                <div className="hero-overlay" aria-hidden="true"></div>
+                <div className="hero-content">
+                    <h1 className="hero-title" id="home-title">IEDC MEC</h1>
+                    <p className="hero-subtitle">DEVELOP | NURTURE | SUSTAIN</p>
+                    <div className="hero-socials" aria-label="Social media links">
+                        <a
+                            href="https://www.instagram.com/iedcmec/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
                         >
-                            <a href="https://www.instagram.com/iedcmec/" className="icon-link" aria-label="Read more about IEDC instagram">
-                                <i className="fa fa-instagram" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/company/iedcmec/" className="icon-link" aria-label="Read more about IEDC Linkedin">
-                                <i className="fa fa-linkedin" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://twitter.com/iedc_mec" className="icon-link" aria-label="Read more about IEDC Twitter">
-                                <i className="fa fa-twitter" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div className="col s12 m5 offset-m1">
-                        <img
-                            className="responsive-img illustration"
-                            style={{ pointerEvents: "none" }}
-                            src={HeaderImage}
-                            alt="headerImage"
-                        />
+                            <i className="fa fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/company/iedcmec/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                        >
+                            <i className="fa fa-linkedin" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://twitter.com/iedc_mec"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="X"
+                        >
+                            <span className="x-icon" aria-hidden="true">𝕏</span>
+                        </a>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <section className="announcements-section" aria-labelledby="announcements-heading">
                 <div className="announcements-inner">
