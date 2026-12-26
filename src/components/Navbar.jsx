@@ -1,202 +1,83 @@
-import React, { useEffect, useState, useRef } from "react";
-import M from "materialize-css/dist/js/materialize.min.js";
-import { useLocation } from "react-router-dom";
-import { HashLink as HLink } from "react-router-hash-link";
-import "../css/navbar.css"
-import linkpic from "../Assets/link_icon.svg";
-const SECTION_IDS = ["home", "events", "contact"];
+import React from "react"; import { HashLink as HLink } from "react-router-hash-link"; import "../css/navbar.css";
 
 const Navbar = () => {
-    const sidenavRef = useRef();
-    const [sidenavInstance, setSidenavInstance] = useState(null);
-    const [activeSection, setActiveSection] = useState("home");
-    const location = useLocation();
 
-    useEffect(() => {
-        if (location.pathname !== "/") {
-            return undefined;
-        }
+const links = [
+    { id: 1, name: "HOME", to: "/#home" },
+    { id: 2, name: "CONTACT", to: "/#contact" },
+    { id: 3, name: "TEAM", to: "/team" },
+    { id: 4, name: "CATALYST", to: "/catalyst" },
+    { id: 5, name: "PRE-INCUBATION", to: "/PreIncubation" },
+    { id: 6, name: "LEADERBOARD", to: "/leaderboard" },
+];
 
-        const updateActiveSection = () => {
-            if (
-                window.innerHeight + window.scrollY >=
-                document.documentElement.scrollHeight - 20
-            ) {
-                setActiveSection("contact");
-                return;
-            }
+const externalLinks = [
+    {
+        id: 7,
+        name: "PROJECTS",
+        to: "https://github.com/IEDCMEC/projects/blob/main/README.md",
+    },
+    {
+        id: 8,
+        name: "IEDC COLLAB",
+        to: "https://collab.iedcmec.in/",
+    },
+];
 
-            const triggerLine = window.innerHeight * 0.35;
-            let current = "home";
+const blogLink = "https://blog.iedcmec.in/";
 
-            SECTION_IDS.forEach((id) => {
-                const el = document.getElementById(id);
-                if (el && el.getBoundingClientRect().top <= triggerLine) {
-                    current = id;
-                }
-            });
+return (
+    <header className="site-navbar">
+        <nav className="custom-navbar">
 
-            setActiveSection(current);
-        };
+            {/* Desktop Navigation */}
+            <div className="desktop-nav">
 
-        updateActiveSection();
-        window.addEventListener("scroll", updateActiveSection, { passive: true });
-        return () => window.removeEventListener("scroll", updateActiveSection);
-    }, [location.pathname]);
+                {links.map((link) => (
+                    <HLink
+                        key={link.id}
+                        smooth
+                        to={link.to}
+                        className="nav-item"
+                    >
+                        {link.name}
+                    </HLink>
+                ))}
 
-    const isLinkActive = (to) => {
-        const [path, hash] = to.split("#");
-        if (hash) {
-            if (location.pathname !== path) return false;
-            return activeSection === hash;
-        }
-        return location.pathname === to;
-    };
+                {externalLinks.map((link) => (
+                    <a
+                        key={link.id}
+                        href={link.to}
+                        className="nav-item"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {link.name}
+                    </a>
+                ))}
 
-    useEffect(() => {
-        setSidenavInstance(
-            M.Sidenav.init(sidenavRef.current, {
-                outDuration: 400,
-            }),
-        );
-    }, []);
-
-    const links = [
-        { id: 1, Name: "Home", to: "/#home" },
-        { id: 7, Name: "Events", to: "/#events" },
-        { id: 2, Name: "Contact", to: "/#contact" },
-        // { id: 4, Name: 'Case Study', to: '/case-study' },
-        { id: 3, Name: "Team", to: "/team" },
-        { id: 4, Name: "Catalyst", to: "/catalyst" },
-        { id: 5, Name: "Pre-Incubation", to: "/preIncubation" },
-        { id: 6, Name: "Leaderboard", to: "/leaderboard" }
-    ];
-
-    const handleSideNavClick = () => {
-        sidenavInstance.close();
-    };
-
-    return (
-        <div className="navbar">
-            <div className="navbar-fixed  ">
-                <nav className="nav-wrapper z-depth-0 accent-1 nav_img">
-                    <div className="container" style={{ display: "flex" }}>
-                        <a href="#" data-target="mobile-nav" className="sidenav-trigger">
-                            <i className="material-icons" style={{ color: "#BF2200" }}>
-                                menu
-                            </i>
-                        </a>
-                        <div
-                            className="hide-on-large-only black-text "
-                            style={{
-                                position: "relative",
-                                left: -25,
-                                fontSize: 20,
-                                flexGrow: 1,
-                                display: "flex",
-                                justifyContent: "center",
-                            }}
-                        >
-                            <span style={{ color: "#BF2200" }}>IEDC</span>MEC
-                        </div>
-                        <ul
-                            className="hide-on-med-and-down"
-                            style={{ display: "flex", flex: "1", justifyContent: "space-between" }}
-                        >
-                            {links.map((link) => (
-                                <li key={link.id}>
-                                    <HLink className="black-text " to={link.to}>
-                                        {link.Name}
-                                    </HLink>
-                                </li>
-                            ))}
-                            <li key="projects">
-                                <a
-                                    href="https://github.com/IEDCMEC/projects/blob/main/README.md"
-                                    className="black-text "
-                                    target="_blank"
-                                >
-                                    Projects
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="https://collab.iedcmec.in/"
-                                    className="black-text "
-                                    target="_blank"
-                                >
-                                    IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "16px", height: "16px" }} />
-                                </a>
-                            </li>
-                            <li key="blog" >
-                                <a id="red_blog"
-                                    href="https://blog.iedcmec.in/"
-                                    target="_blank" rel="noopener noreferrer"
-                                >
-                                    Blog
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </nav>
+                <a
+                    href={blogLink}
+                    className="nav-blog"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    BLOG
+                </a>
             </div>
 
-            <ul className="sidenav" id="mobile-nav" ref={sidenavRef} style={{ paddingTop: "140px" }}>
-                <li className="sidenav-close-item">
-                    <button
-                        type="button"
-                        className="sidenav-close-btn"
-                        aria-label="Close navigation menu"
-                        onClick={handleSideNavClick}
-                    >
-                        <i className="material-icons" aria-hidden="true">
-                            close
-                        </i>
-                    </button>
-                </li>
-                {links.map((link) => (
-                    <li
-                        key={link.id}
-                        className={isLinkActive(link.to) ? "is-active" : ""}
-                        onClick={handleSideNavClick}
-                    >
-                        <HLink className="white-text" style={{ textAlign: "left" }} to={link.to}>
-                            {link.Name}
-                        </HLink>
-                    </li>
-                ))}
-                <li key="projects" onClick={handleSideNavClick}>
-                    <a
-                        href="https://github.com/IEDCMEC/projects/blob/main/README.md"
-                        className="white-text"
-                        target="_blank"
-                        style={{ textAlign: "left" }}
-                    >
-                        Projects
-                    </a>
-                </li>
-                <li>
-                    <a
-                        href="https://collab.iedcmec.in/"
-                        className="white-text"
-                        target="_blank"
-                        style={{ textAlign: "left" }}
-                    >
-                        IEDC Collab <img src={linkpic} alt="IEDC COLLAB" style={{ width: "15px", height: "15px" }} />
-                    </a>
-                </li>
-            </ul>
-            <a key="blog" id="mob_blog"
-                href="https://blog.iedcmec.in/"
-                style={{ textAlign: "center" }}
-                target="_blank" rel="noopener noreferrer"
-            >
-                Blog
-            </a>
+            {/* Mobile Menu Button */}
+            <div className="mobile-menu-toggle" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </nav>
+    </header>
+);
 
 
-        </div>
-    );
 };
 
 export default Navbar;
