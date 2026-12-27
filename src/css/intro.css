@@ -358,3 +358,24 @@
         font-size: 15px;
     }
 }
+
+.incubation-read-more {
+    border-radius: 6px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.incubation-read-more:hover,
+.incubation-read-more:focus-visible {
+    background-color: #c30aa6 !important;
+    box-shadow: 0 0 28px rgba(195, 0, 155, 0.75);
+    transform: translateY(-2px);
+}
+
+.incubation-read-more .material-icons {
+    transition: transform 0.25s ease;
+}
+
+.incubation-read-more:hover .material-icons,
+.incubation-read-more:focus-visible .material-icons {
+    transform: translateX(4px);
+}

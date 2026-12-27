@@ -177,7 +177,8 @@ const Intro = ({ children }) => {
                                     <a
                                         href="https://github.com/IEDCMEC/projects/blob/main/README.md"
                                         target="_blank"
-                                        className="btn waves-effect "
+                                        rel="noopener noreferrer"
+                                        className="btn waves-effect incubation-read-more"
                                         style={{
                                             color: "white",
                                             backgroundColor: "#AA0691",
