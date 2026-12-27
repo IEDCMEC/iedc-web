@@ -1,34 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import Cards from "./Cards";
 import "../../css/announcements.css";
 
-export default function Announcements(props) {
-    const [boolCheck, setBoolCheck] = useState(false);
-    var viewport_width = window.innerWidth;
+export default function Announcements({ id, title, link, summary }) {
     return (
-        <div
-            key={props.id}
-            className=" announcement-box "
-            style={{
-                padding: viewport_width < 600 ? "0.4rem 1.5rem" : "1rem 1.5rem",
-                margin: viewport_width < 600 ? "1.5rem 0" : null,
-            }}
-        >
-            <div
-                style={{ display: "flex", justifyContent: "space-between" }}
-                onClick={() => setBoolCheck((currState) => !currState)}
-            >
-                <h5 className="left-align">{props.title}</h5>
-                <button
-                    id="announcement_dropdown_icon"
-                    style={{
-                        transform: boolCheck ? "rotate(180deg)" : "none",
-                    }}
-                >
-                    <i className="medium material-icons">keyboard_arrow_down</i>
-                </button>
-            </div>
-            <div>{boolCheck ? <Cards summary={props.summary} link={props.link} /> : null}</div>
-        </div>
+        <article className="announcement-box" aria-labelledby={`announcement-title-${id}`}>
+            <h3 className="announcement-title" id={`announcement-title-${id}`}>
+                {title || "Announcement"}
+            </h3>
+            <Cards summary={summary} link={link} />
+        </article>
     );
 }

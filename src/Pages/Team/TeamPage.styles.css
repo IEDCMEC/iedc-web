@@ -10,6 +10,10 @@
     font-size: 50px;
 }
 
+#team-page .container>h2.title {
+    text-align: center;
+}
+
 
 .team-members-grid {
     display: flex;
@@ -66,10 +70,29 @@
     height: 300px;
 }
 
+.nodal-officer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    background: #3205421F;
+    box-shadow: 18px 18px 11px 0px #00000040;
+    border: 1px solid #4735be9f;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.nodal-officer-box .officer-img {
+    margin-top: 0;
+}
+
 .officer-content {
     width: 100%;
     margin-top: 10px;
-    border: 3px dashed rgba(0, 0, 0, 0.1);
+    border: none;
     border-radius: 20px;
 }
 
