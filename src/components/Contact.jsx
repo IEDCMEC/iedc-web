@@ -61,6 +61,9 @@ export default function Contact() {
                     </div>
                 </div>
             </div>
+            <p className="contact-copyright">
+                Copyright &copy; {new Date().getFullYear()} IEDC MEC
+            </p>
         </footer>
     );
 }

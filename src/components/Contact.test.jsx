@@ -28,3 +28,9 @@ test("the missing page links back to home", () => {
     fireEvent.click(getByText("Back To Homepage"));
     expect(getByText("Home")).toBeTruthy();
 });
+
+test("contact renders dynamic copyright year", () => {
+    const { getByText } = render(<Contact />);
+    const year = new Date().getFullYear();
+    expect(getByText(`Copyright © ${year} IEDC MEC`)).toBeTruthy();
+});
