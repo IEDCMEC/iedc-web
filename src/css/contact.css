@@ -1,102 +1,112 @@
 #contact.contact-section {
     display: block;
     margin: 0;
+    padding: clamp(96px, 10vw, 160px) 7.5% clamp(160px, 33vw, 560px);
     border-radius: 0;
-    padding: clamp(64px, 9vw, 128px) 6% 28px;
-    background: radial-gradient(ellipse at 80% 100%, #281074, transparent 68%), #05010f;
+    background:
+        radial-gradient(ellipse 78% 36% at 50% 102%, #a7eaff, #38a2f7 25%, #1a39bf 54%, transparent 100%),
+        linear-gradient(180deg, #000, transparent 25%),
+        radial-gradient(ellipse at 50% 45%, #140552, transparent 65%),
+        linear-gradient(#03000c, #090029 49%, #18068a 81%, #121067);
     color: white;
-    font: 16px/1.5 Inter, sans-serif;
-    text-align: left;
-    scroll-margin-top: 92px;
+    font-family: "Roboto Mono", monospace;
+    scroll-margin-top: 72px;
 }
-.contact-grid, .contact-section small {
-    display: grid;
-    max-width: 1068px;
+.contact-section h2, .contact-grid {
+    max-width: 1220px;
     margin: auto;
 }
-.contact-grid {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 6vw;
-    align-items: center;
-}
 .contact-section h2 {
-    margin: 0 0 20px;
-    font: 400 clamp(44px, 6vw, 74px)/1.1 Urbanist, sans-serif;
-    letter-spacing: -0.035em;
-}
-.contact-section a {
-    color: #eee7ff;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    font-size: 18px;
-}
-.contact-section a:hover { color: #fa91ea; }
-.contact-links {
-    display: flex;
-    gap: 24px 4vw;
-    flex-wrap: wrap;
-    margin-top: 48px;
-}
-.contact-links h3 {
-    font: 600 22px Urbanist, sans-serif;
-    font-size: 22px !important; /* Override the global mobile h3 rule. */
     text-align: left;
-    margin: 0 0 12px;
+    font: 500 clamp(44px, 6.6vw, 96px)/1.1 Urbanist, sans-serif;
+    letter-spacing: -0.035em;
+    margin-bottom: clamp(28px, 3vw, 48px);
 }
-.contact-links > div:first-child a {
-    display: flex;
-    font-size: 16px;
-    width: fit-content;
-}
-.contact-links a[aria-label] { width: 40px; font-size: 22px; }
-.contact-section form {
-    padding: clamp(20px, 3vw, 38px);
-    background: #ffffff0d;
-    border: 1px solid #ffffff38;
-    border-radius: 24px;
+.contact-grid {
     display: grid;
-    gap: 20px;
-    min-width: 0;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(8, 4, 26, 0.54);
+    border: 1px dashed #ffffff38;
 }
-.contact-section label { color: white; font: 500 15px Inter, sans-serif; }
+.contact-grid form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(32px, 3.5vw, 54px) 16% clamp(30px, 3vw, 48px) 6%;
+    border-right: 1px dashed #ffffff47;
+}
+.contact-grid label {
+    width: 100%;
+    position: relative;
+    text-transform: uppercase;
+    text-align: left;
+    color: white;
+    font: 400 clamp(15px, 1.45vw, 21px)/1.35 "Roboto Mono", monospace;
+}
+.contact-grid label + label { margin-top: clamp(18px, 1.9vw, 30px); }
+.contact-grid label svg {
+    position: absolute;
+    top: calc(1.35em + 6px + 15px);
+    left: 16px;
+    width: 16px;
+    height: 16px;
+}
 #contact input, #contact textarea {
     display: block;
     width: 100%;
     box-sizing: border-box;
-    height: 48px;
-    margin: 9px 0 0;
-    border: 1px solid #ffffff45;
-    border-radius: 10px;
-    color: white;
-    padding: 12px;
-    background: #07032266;
-    font: 16px/1.4 Inter, sans-serif;
-}
-#contact textarea { height: 120px; resize: vertical; }
-#contact :focus-visible { outline: 2px solid #ff99ed; outline-offset: 3px; }
-.contact-section button, .missing-page a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #a900a7;
+    height: 46px;
+    margin: 6px 0 0;
     border: none;
-    border-radius: 9px;
-    padding: 15px 24px;
-    font: 600 16px Inter, sans-serif;
-    cursor: pointer;
+    border-radius: 0;
+    padding: 12px 12px 12px 44px;
+    background: #211e29;
+    font: 400 16px/22px "Roboto Mono", monospace;
     color: white;
+    box-shadow: none;
 }
-.contact-section button:hover, .missing-page a:hover { background: #c116b4; }
-.contact-section small {
-    border-top: 1px solid #ffffff38;
-    margin-top: 56px;
-    padding-top: 24px;
-    color: #d4cce5;
+#contact textarea { height: clamp(106px, 7.4vw, 130px); resize: vertical; }
+#contact :focus-visible { outline: 2px solid #ff99ed; outline-offset: 3px; }
+.contact-grid button {
+    margin: clamp(30px, 3.5vw, 52px) 0 12px;
+    width: min(194px, 100%);
+    min-height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #aa008f;
+    color: white;
+    font: 600 22px Urbanist, sans-serif;
+    cursor: pointer;
 }
-@media (max-width: 800px) {
-    .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .contact-links { margin-top: 28px; }
+.contact-grid button:hover, .contact-grid button:focus-visible {
+    box-shadow: 0 0 48px #c3009b;
+    background: #bd079f;
+}
+.contact-grid a { color: white; }
+.contact-grid a:hover { color: #ff9de7; }
+.contact-grid form a { font-size: clamp(13px, 1vw, 16px); }
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 12px;
+    font-size: clamp(18px, 1.65vw, 24px);
+    line-height: 1.5;
+}
+.contact-links h3 {
+    margin: 0 0 clamp(20px, 2vw, 32px);
+    font: 700 1em/1.15 Urbanist, sans-serif;
+    font-size: clamp(28px, 2.8vw, 40px) !important;
+    letter-spacing: -0.035em;
+}
+.contact-links h3:nth-of-type(2) { margin: clamp(40px, 4.5vw, 70px) 0 8px; }
+.contact-socials { display: flex; gap: clamp(12px, 1.5vw, 26px); }
+.contact-socials a { display: grid; place-items: center; width: 44px; height: 44px; }
+@media (max-width: 700px) {
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .contact-grid form { padding: 32px 6%; border-right: none; border-bottom: 1px dashed #ffffff47; }
+    .contact-links > a { line-height: 2; }
+    #contact input, #contact textarea { font-size: 14px; padding-left: 36px; }
+    .contact-grid label svg { left: 11px; }
 }

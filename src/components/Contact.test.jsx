@@ -8,11 +8,11 @@ test("contact requires a name, a valid email and a message", () => {
     const { getByLabelText, container } = render(<Contact />);
     const form = container.querySelector("form");
     expect(form.checkValidity()).toBe(false);
-    getByLabelText("Name").value = "Sam";
-    getByLabelText("Message").value = "Hello";
-    getByLabelText("Email").value = "invalid";
+    getByLabelText("Name:").value = "Sam";
+    getByLabelText("Message:").value = "Hello";
+    getByLabelText("Email:").value = "invalid";
     expect(form.checkValidity()).toBe(false);
-    getByLabelText("Email").value = "sam@example.org";
+    getByLabelText("Email:").value = "sam@example.org";
     expect(form.checkValidity()).toBe(true);
 });
 

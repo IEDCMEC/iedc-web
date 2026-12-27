@@ -36,3 +36,18 @@
 @media (max-width: 768px) {
     .missing-page { margin-top: -72px; }
 }
+
+.missing-page a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #a900a7;
+    border: none;
+    border-radius: 9px;
+    padding: 15px 24px;
+    font: 600 16px Inter, sans-serif;
+    cursor: pointer;
+    color: white;
+}
+.missing-page a:hover { background: #c116b4; }

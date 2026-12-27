@@ -1,5 +1,6 @@
 import React from "react";
-import { FiArrowUpRight, FiInstagram, FiLinkedin, FiTwitter } from "react-icons/fi";
+import { FiInstagram, FiMail, FiMessageCircle, FiUser } from "react-icons/fi";
+import { FaLinkedinIn } from "react-icons/fa";
 import "../css/contact.css";
 
 const email = "iedc@mec.ac.in";
@@ -9,9 +10,9 @@ const products = [
     ["IEDC Blog", "https://blog.iedcmec.in/"],
 ];
 const socials = [
-    ["Twitter", "https://twitter.com/iedc_mec", FiTwitter],
-    ["LinkedIn", "https://www.linkedin.com/company/iedcmec/", FiLinkedin],
     ["Instagram", "https://www.instagram.com/iedcmec/", FiInstagram],
+    ["LinkedIn", "https://www.linkedin.com/company/iedcmec/", FaLinkedinIn],
+    ["X", "https://x.com/iedc_mec", null],
 ];
 
 function composeEmail(event) {
@@ -24,37 +25,42 @@ function composeEmail(event) {
 export default function Contact() {
     return (
         <footer id="contact" className="contact-section">
+            <h2>Contact Us</h2>
             <div className="contact-grid">
-                <div>
-                    <h2>Contact Us</h2>
-                    <a href={`mailto:${email}`}>{email} <FiArrowUpRight aria-hidden /></a>
-                    <div className="contact-links">
-                        <div>
-                            <h3>Our Products</h3>
-                            {products.map(([name, url]) => (
-                                <a key={name} href={url} target="_blank" rel="noopener noreferrer">
-                                    {name} <FiArrowUpRight aria-hidden />
-                                </a>
-                            ))}
-                        </div>
-                        <div>
-                            <h3>Follow Us</h3>
-                            {socials.map(([name, url, Icon]) => (
-                                <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>
-                                    <Icon aria-hidden />
-                                </a>
-                            ))}
-                        </div>
+                <form onSubmit={composeEmail}>
+                    <label>
+                        Name:
+                        <FiUser aria-hidden />
+                        <input required name="name" autoComplete="name" placeholder="Enter your name" />
+                    </label>
+                    <label>
+                        Email:
+                        <FiMail aria-hidden />
+                        <input required type="email" name="email" autoComplete="email" placeholder="Enter your email" />
+                    </label>
+                    <label>
+                        Message:
+                        <FiMessageCircle aria-hidden />
+                        <textarea required name="message" placeholder="Enter your message" />
+                    </label>
+                    <button type="submit" title="Opens your email app" aria-label="Submit — open email draft">Submit</button>
+                    <a href={`mailto:${email}`}>Email: {email}</a>
+                </form>
+                <div className="contact-links">
+                    <h3>Our Products</h3>
+                    {products.map(([name, url]) => (
+                        <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+                    ))}
+                    <h3>Follow Us</h3>
+                    <div className="contact-socials">
+                        {socials.map(([name, url, Icon]) => (
+                            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                                {Icon ? <Icon aria-hidden /> : <span aria-hidden="true">𝕏</span>}
+                            </a>
+                        ))}
                     </div>
                 </div>
-                <form onSubmit={composeEmail}>
-                    <label>Name<input required name="name" autoComplete="name" placeholder="Your name" /></label>
-                    <label>Email<input required type="email" name="email" autoComplete="email" placeholder="you@example.com" /></label>
-                    <label>Message<textarea required name="message" placeholder="How can we help?" /></label>
-                    <button type="submit">Open email draft <FiArrowUpRight aria-hidden /></button>
-                </form>
             </div>
-            <small>© {new Date().getFullYear()} IEDC MEC</small>
         </footer>
     );
 }
