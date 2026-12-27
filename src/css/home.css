@@ -340,7 +340,7 @@
 
     .hero-announcements-bg::before,
     .hero-announcements-bg::after {
-        background-position: 60% top;
+        background-position: 60% 20vh;
         background-size: 135% auto;
     }
 
