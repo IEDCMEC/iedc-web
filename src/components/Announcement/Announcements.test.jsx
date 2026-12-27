@@ -1,4 +1,5 @@
 import React from "react";
+import { MemoryRouter } from "react-router-dom";
 import { render } from "@testing-library/react";
 import Announcements from "./Announcements";
 import Home from "../Home";
@@ -19,7 +20,7 @@ test("keeps long announcement text readable without depending on an image", () =
 });
 
 test("shows an empty state when there are no announcements", () => {
-    const { getByRole } = render(<Home />);
+    const { getByRole } = render(<MemoryRouter><Home /></MemoryRouter>);
 
     expect(getByRole("status").textContent).toContain("There are no announcements");
 });
