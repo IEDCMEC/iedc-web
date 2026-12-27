@@ -25,6 +25,6 @@ test("the missing page links back to home", () => {
             </Switch>
         </MemoryRouter>
     );
-    fireEvent.click(getByText("Back to home"));
+    fireEvent.click(getByText("Back To Homepage"));
     expect(getByText("Home")).toBeTruthy();
 });
