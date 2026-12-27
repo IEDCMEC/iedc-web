@@ -69,7 +69,7 @@ function catmullRomPoint(p0, p1, p2, p3, t) {
     ];
 }
 
-function sampleSpline(anchors, width, height, totalSamples = 360) {
+function sampleSpline(anchors, imgX, imgY, imgW, imgH, totalSamples = 360) {
     const raw = [];
     const n = anchors.length;
     const stepsPerSeg = 18;
@@ -81,11 +81,11 @@ function sampleSpline(anchors, width, height, totalSamples = 360) {
         const p3 = anchors[Math.min(n - 1, i + 2)];
         for (let s = 0; s < stepsPerSeg; s += 1) {
             const [nx, ny] = catmullRomPoint(p0, p1, p2, p3, s / stepsPerSeg);
-            raw.push({ x: nx * width, y: ny * height });
+            raw.push({ x: imgX + nx * imgW, y: imgY + ny * imgH });
         }
     }
     const last = anchors[n - 1];
-    raw.push({ x: last[0] * width, y: last[1] * height });
+    raw.push({ x: imgX + last[0] * imgW, y: imgY + last[1] * imgH });
 
     const dists = [0];
     for (let i = 1; i < raw.length; i += 1) {
@@ -155,6 +155,16 @@ const HeroRaysCanvas = () => {
         let pathPoints = [];
         const startTime = performance.now();
 
+        const getImageRect = (w, h) => {
+            if (w <= 600) {
+                const imgW = w * 1.35;
+                const imgH = imgW * (4095 / 3628);
+                const imgX = (w - imgW) * 0.6;
+                return { imgX, imgY: 0, imgW, imgH };
+            }
+            return { imgX: 0, imgY: 0, imgW: w, imgH: h * 0.99 };
+        };
+
         const resize = () => {
             const rect = canvas.getBoundingClientRect();
             width = rect.width || window.innerWidth;
@@ -162,7 +172,8 @@ const HeroRaysCanvas = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.max(1, Math.floor(width * dpr));
             canvas.height = Math.max(1, Math.floor(height * dpr));
-            pathPoints = sampleSpline(HERO_PATH_ANCHORS, width, height);
+            const { imgX, imgY, imgW, imgH } = getImageRect(width, height);
+            pathPoints = sampleSpline(HERO_PATH_ANCHORS, imgX, imgY, imgW, imgH);
         };
 
         resize();
@@ -176,7 +187,7 @@ const HeroRaysCanvas = () => {
             }
 
             const t = (now - startTime) * 0.001;
-            const scale = Math.max(0.65, Math.min(width / 1440, 1.25));
+            const scale = Math.max(0.55, Math.min(width / 1440, 1.25));
             const total = pathPoints.length;
 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

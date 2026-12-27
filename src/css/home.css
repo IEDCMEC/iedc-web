@@ -261,8 +261,8 @@
 @media (max-width: 600px) {
 
     .hero-announcements-bg {
-        background-position: 55% top;
-        background-size: cover;
+        background-position: 60% top;
+        background-size: 135% auto;
     }
 
     .hero-section {
@@ -278,30 +278,36 @@
     }
 
     .hero-content {
-        padding: 200px 25px 70px;
-        align-items: flex-start;
+        padding: 160px 24px 70px;
+        align-items: center;
+        text-align: center;
     }
 
     .hero-title {
-        font-size: clamp(48px, 12vw, 72px) !important;
+        font-size: clamp(56px, 14.5vw, 84px) !important;
         line-height: 1 !important;
     }
 
     .hero-subtitle {
-        font-size: clamp(17px, 4.5vw, 24px);
-        line-height: 1.5;
+        font-size: clamp(19px, 5vw, 27px);
+        line-height: 1.45;
 
-        margin-top: 15px;
-        margin-bottom: 20px;
+        margin-top: 16px;
+        margin-bottom: 22px;
     }
 
     .hero-socials {
-        margin-left: 5px;
-        gap: 28px;
+        margin-left: 0;
+        justify-content: center;
+        gap: 30px;
     }
 
     .hero-socials a {
-        font-size: 19px;
+        font-size: 22px;
+    }
+
+    .x-icon {
+        font-size: 20px;
     }
 }
 
@@ -312,18 +318,18 @@
 @media (max-width: 360px) {
 
     .hero-content {
-        padding: 180px 20px 60px;
+        padding: 150px 20px 60px;
     }
 
     .hero-title {
-        font-size: 45px !important;
+        font-size: 52px !important;
     }
 
     .hero-subtitle {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     .hero-socials {
-        gap: 22px;
+        gap: 24px;
     }
 }
