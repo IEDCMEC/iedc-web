@@ -148,6 +148,26 @@ const Navbar = () => {
                         <span></span>
                         <span></span>
                     </button>
+
+                    {/* Mobile Center Brand */}
+                    <HLink
+                        smooth
+                        to="/#home"
+                        className="mobile-nav-brand"
+                        aria-label="IEDC MEC Home"
+                    >
+                        IEDC MEC
+                    </HLink>
+
+                    {/* Mobile Right Blog Button */}
+                    <a
+                        href={blogLink}
+                        className="nav-blog mobile-header-blog"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        BLOG
+                    </a>
                 </nav>
             </header>
 
