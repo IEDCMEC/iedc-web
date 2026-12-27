@@ -3,6 +3,7 @@ import "materialize-css/dist/css/materialize.min.css";
 import announcementsData from "../announcement_data.json";
 import Announcements from "./Announcement/Announcements";
 import PastEventsSection from "./Events/PastEventsSection";
+import HeroRaysCanvas from "./HeroRaysCanvas";
 import "../css/home.css";
 const Home = () => {
     // useEffect(() => {
@@ -14,6 +15,7 @@ const Home = () => {
     return (
         <>
             <div className="hero-announcements-bg">
+                <HeroRaysCanvas />
                 <section className="hero-section" id="home" aria-labelledby="home-title">
                     <div className="hero-overlay" aria-hidden="true"></div>
                     <div className="hero-content">
