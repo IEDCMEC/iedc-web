@@ -18,7 +18,7 @@
 }
 .contact-section h2 {
     text-align: left;
-    font: 500 clamp(44px, 6.6vw, 96px)/1.1 Urbanist, sans-serif;
+    font: 500 clamp(34px, 4.8vw, 68px)/1.1 Urbanist, sans-serif;
     letter-spacing: -0.035em;
     margin-bottom: clamp(28px, 3vw, 48px);
 }
@@ -41,7 +41,7 @@
     text-transform: uppercase;
     text-align: left;
     color: white;
-    font: 400 clamp(15px, 1.45vw, 21px)/1.35 "Roboto Mono", monospace;
+    font: 400 clamp(13px, 1.15vw, 17px)/1.35 "Roboto Mono", monospace;
 }
 .contact-grid label + label { margin-top: clamp(18px, 1.9vw, 30px); }
 .contact-grid label svg {
@@ -61,7 +61,7 @@
     border-radius: 0;
     padding: 12px 12px 12px 44px;
     background: #211e29;
-    font: 400 16px/22px "Roboto Mono", monospace;
+    font: 400 14px/20px "Roboto Mono", monospace;
     color: white;
     box-shadow: none;
 }
@@ -69,13 +69,13 @@
 #contact :focus-visible { outline: 2px solid #ff99ed; outline-offset: 3px; }
 .contact-grid button {
     margin: clamp(30px, 3.5vw, 52px) 0 12px;
-    width: min(194px, 100%);
-    min-height: 50px;
+    width: min(176px, 100%);
+    min-height: 46px;
     border: none;
     border-radius: 8px;
     background: #aa008f;
     color: white;
-    font: 600 22px Urbanist, sans-serif;
+    font: 600 18px Urbanist, sans-serif;
     cursor: pointer;
 }
 .contact-grid button:hover, .contact-grid button:focus-visible {
