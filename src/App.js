@@ -12,28 +12,6 @@ import ScrollToTop from "./utils/ScrollToTop";
 import Leaderboard from "./Pages/Leaderboard/Leaderboard";
 import PreIncubation from "./Pages/PreIncubation/preIncubation";
 
-const AppContent = () => {
-    const location = useLocation();
-    const isHomePage = location.pathname === "/";
-
-    return (
-        <div className={isHomePage ? "App" : "App page-gradient-bg"}>
-            <ScrollToTop />
-            <Navbar />
-            <Switch>
-                <Route exact path="/" component={Landing} />
-                <Route path="/team" component={TeamPage} />
-                <Route path="/case-study" component={CaseStudy} />
-                <Route path="/projects" component={Projects} />
-                <Route path="/catalyst" component={Catalyst} />
-                <Route path="/leaderboard" component={Leaderboard} />
-                <Route path="/PreIncubation" component={PreIncubation} />
-                <Route path="/events" component={PastEventsPage} />
-                <Route path="/past-events" component={PastEventsPage} />
-            </Switch>
-        </div>
-    );
-};
 const SiteRoute = ({ component: Page, ...props }) => (
     <Route
         {...props}
@@ -46,25 +24,33 @@ const SiteRoute = ({ component: Page, ...props }) => (
     />
 );
 
+const AppContent = () => {
+    const location = useLocation();
+    const isHomePage = location.pathname === "/";
+
+    return (
+        <div className={isHomePage ? "App" : "App page-gradient-bg"}>
+            <ScrollToTop />
+            <Switch>
+                <SiteRoute exact path="/" component={Landing} />
+                <SiteRoute path="/team" component={TeamPage} />
+                <SiteRoute path="/case-study" component={CaseStudy} />
+                <SiteRoute path="/projects" component={Projects} />
+                <SiteRoute path="/catalyst" component={Catalyst} />
+                <SiteRoute path="/leaderboard" component={Leaderboard} />
+                <SiteRoute path="/PreIncubation" component={PreIncubation} />
+                <SiteRoute path="/events" component={PastEventsPage} />
+                <SiteRoute path="/past-events" component={PastEventsPage} />
+                <Route component={NotFound} />
+            </Switch>
+        </div>
+    );
+};
+
 const App = () => {
     return (
         <Router>
             <AppContent />
-            <div className="App">
-                <ScrollToTop />
-                <Switch>
-                    <SiteRoute exact path="/" component={Landing} />
-                    <SiteRoute path="/team" component={TeamPage} />
-                    <SiteRoute path="/case-study" component={CaseStudy} />
-                    <SiteRoute path="/projects" component={Projects} />
-                    <SiteRoute path="/catalyst" component={Catalyst} />
-                    <SiteRoute path="/leaderboard" component={Leaderboard} />
-                    <SiteRoute path="/PreIncubation" component={PreIncubation} />
-                    <SiteRoute path="/events" component={PastEventsPage} />
-                    <SiteRoute path="/past-events" component={PastEventsPage} />
-                    <Route component={NotFound} />
-                </Switch>
-            </div>
         </Router>
     );
 };
