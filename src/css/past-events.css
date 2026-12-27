@@ -504,32 +504,13 @@
     overflow: hidden;
     color: #ffffff;
     text-align: left;
-    background-color: #010210;
+    background: transparent;
     isolation: isolate;
 }
 
-.pe-page::before {
-    position: absolute;
-    inset: -12%;
-    z-index: -2;
-    content: "";
-    background-image: url("/Bg2.png");
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-size: cover;
-    transform: rotate(180deg) scale(1.12);
-    opacity: 0.55;
-}
-
+.pe-page::before,
 .pe-page::after {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: "";
-    pointer-events: none;
-    background:
-        radial-gradient(110% 52% at 50% 100%, rgba(28, 52, 152, 0.42) 0%, transparent 82%),
-        linear-gradient(180deg, rgba(1, 2, 14, 0.98) 0%, rgba(1, 2, 14, 0.94) 30%, rgba(1, 2, 14, 0.72) 58%, rgba(6, 16, 78, 0.46) 78%, rgba(12, 26, 92, 0.62) 100%);
+    content: none;
 }
 
 .pe-page-inner {

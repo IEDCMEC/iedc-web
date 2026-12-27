@@ -20,6 +20,22 @@ body {
     box-sizing: border-box;
 }
 
+.App.page-gradient-bg {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    background:
+        linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+        linear-gradient(180deg, #010314 40.24%, rgba(1, 3, 20, 0) 100%),
+        radial-gradient(85.05% 65.08% at 50% 50%, #161464 37.41%, #1827AC 69.27%, #3A8EE5 100%);
+}
+
+.App.page-gradient-bg #team-page .title,
+.App.page-gradient-bg #team-page .black-text {
+    color: #ffffff !important;
+}
+
 .icon-link {
     color: #bf2200;
     margin: 5px;

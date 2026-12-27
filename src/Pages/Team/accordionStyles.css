@@ -13,20 +13,20 @@
   }
   /**/
   .accordion {
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: none;
     border-radius: 2px;
   }
   
   .accordion__item + .accordion__item {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-top: none;
   }
   .accordion__item {
     margin-bottom: 1rem;
   }
   
   .accordion__button {
-    background-color: #ddd;
-    color: #444;
+    background-color: #10205A;
+    color: #ffffff;
     cursor: pointer;
     padding: 18px;
     width: 100%;
@@ -35,8 +35,10 @@
     outline: none;
   }
   
-  .accordion__button:hover {
-    background-color: #ddd;
+  .accordion__button:hover,
+  .accordion__button:focus {
+    background-color: #152970;
+    outline: none;
   }
   
   .accordion__button:before {
@@ -60,8 +62,8 @@
   }
   
   .accordion__panel {
-    background-color: #f4f4f4;
-    color: #444;
+    background-color: #10205A;
+    color: #ffffff;
     padding: 20px;
     margin-bottom: 2rem;
     animation: fadein 0.35s ease-in;
