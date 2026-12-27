@@ -1,0 +1,102 @@
+#contact.contact-section {
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    padding: clamp(64px, 9vw, 128px) 6% 28px;
+    background: radial-gradient(ellipse at 80% 100%, #281074, transparent 68%), #05010f;
+    color: white;
+    font: 16px/1.5 Inter, sans-serif;
+    text-align: left;
+    scroll-margin-top: 92px;
+}
+.contact-grid, .contact-section small {
+    display: grid;
+    max-width: 1068px;
+    margin: auto;
+}
+.contact-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 6vw;
+    align-items: center;
+}
+.contact-section h2 {
+    margin: 0 0 20px;
+    font: 400 clamp(44px, 6vw, 74px)/1.1 Urbanist, sans-serif;
+    letter-spacing: -0.035em;
+}
+.contact-section a {
+    color: #eee7ff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    font-size: 18px;
+}
+.contact-section a:hover { color: #fa91ea; }
+.contact-links {
+    display: flex;
+    gap: 24px 4vw;
+    flex-wrap: wrap;
+    margin-top: 48px;
+}
+.contact-links h3 {
+    font: 600 22px Urbanist, sans-serif;
+    font-size: 22px !important; /* Override the global mobile h3 rule. */
+    text-align: left;
+    margin: 0 0 12px;
+}
+.contact-links > div:first-child a {
+    display: flex;
+    font-size: 16px;
+    width: fit-content;
+}
+.contact-links a[aria-label] { width: 40px; font-size: 22px; }
+.contact-section form {
+    padding: clamp(20px, 3vw, 38px);
+    background: #ffffff0d;
+    border: 1px solid #ffffff38;
+    border-radius: 24px;
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+.contact-section label { color: white; font: 500 15px Inter, sans-serif; }
+#contact input, #contact textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 48px;
+    margin: 9px 0 0;
+    border: 1px solid #ffffff45;
+    border-radius: 10px;
+    color: white;
+    padding: 12px;
+    background: #07032266;
+    font: 16px/1.4 Inter, sans-serif;
+}
+#contact textarea { height: 120px; resize: vertical; }
+#contact :focus-visible { outline: 2px solid #ff99ed; outline-offset: 3px; }
+.contact-section button, .missing-page a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #a900a7;
+    border: none;
+    border-radius: 9px;
+    padding: 15px 24px;
+    font: 600 16px Inter, sans-serif;
+    cursor: pointer;
+    color: white;
+}
+.contact-section button:hover, .missing-page a:hover { background: #c116b4; }
+.contact-section small {
+    border-top: 1px solid #ffffff38;
+    margin-top: 56px;
+    padding-top: 24px;
+    color: #d4cce5;
+}
+@media (max-width: 800px) {
+    .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .contact-links { margin-top: 28px; }
+}

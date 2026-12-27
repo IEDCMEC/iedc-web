@@ -1,0 +1,38 @@
+.missing-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    margin-top: -92px;
+    padding: 124px 6% 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    background: radial-gradient(ellipse at center, #32136c, transparent 68%), #05010f;
+}
+.missing-page strong {
+    font: 700 clamp(120px, 23vw, 300px)/1 Urbanist, sans-serif;
+    letter-spacing: -0.05em;
+    padding-right: 0.05em;
+    background: linear-gradient(135deg, #95eeff, #bf96ff 40%, #ffe1fc 55%, #ea65cf);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.missing-page h1 {
+    margin: 16px 0;
+    font: 500 clamp(36px, 5vw, 64px)/1.1 Urbanist, sans-serif;
+    letter-spacing: -0.035em;
+}
+.missing-page p {
+    color: #e1daef;
+    font: 16px/1.6 Inter, sans-serif;
+    max-width: 400px;
+    margin: 0 0 32px;
+}
+
+@media (max-width: 768px) {
+    .missing-page { margin-top: -72px; }
+}

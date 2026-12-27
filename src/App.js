@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import Landing from "./Pages/Landing";
+import NotFound from "./Pages/NotFound";
 import PastEventsPage from "./components/Events/PastEventsPage";
 import TeamPage from "./Pages/Team/TeamPage";
 import CaseStudy from "./Pages/CaseStudy/CaseStudy";
@@ -27,6 +28,7 @@ const App = () => {
                     <Route path="/PreIncubation" component={PreIncubation} />
                     <Route path="/events" component={PastEventsPage} />
                     <Route path="/past-events" component={PastEventsPage} />
+                    <Route component={NotFound} />
                 </Switch>
             </div>
         </Router>
